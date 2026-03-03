@@ -2,7 +2,8 @@
 
 const HomePage = () => {
   return (
-    <div>Startsida</div>
+    <div>
+        Startsida</div>
   )
 }
 
