@@ -7,18 +7,25 @@ function BooksPage() {
   const [book, setBook] = useState<Book[]>([])
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState<string | "subject:fiction">("subject:fiction")
+  const [query, setQuery] = useState<string>("")
+  const defaultQuery = "subject:fiction"
 
   useEffect(() => {
-    getBooks(query);
+    getBooks(defaultQuery);
 }, []);
+
+//Funktion för att göra en sökning
+const searchForm = ((event:any) => {
+    event.preventDefault();
+
+    getBooks(query);
+})
 
 //Funktion för att hämta in böcker från Google books api
 const getBooks = async (query: string) => {
   try {
     setLoading(true);
     const resp = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${query}&orderBy=relevance&key=${API_KEY}`)
-    setLoading(false);
 
     if(!resp.ok) {
       throw Error;
@@ -43,6 +50,13 @@ const getBooks = async (query: string) => {
   return (
     <>
     <h1>Våra böcker</h1>
+
+    <form onSubmit={searchForm}>
+    <label htmlFor="search">Sök på en bok:</label>
+    <input type="text" id="search" name="search" placeholder="Skriv in en sökfras..." value={query} onChange={(e) => setQuery(e.target.value)}></input>
+    <input type="submit" value="Sök"></input>
+    </form>
+
     {loading && <p className="loading">Läser in böcker...</p>}
     {error && <p className="error">{error}</p>}
     {book.map((book) => (
