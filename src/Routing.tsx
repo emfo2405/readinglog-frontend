@@ -1,8 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import HomePage from "./pages/HomePage";
-import OneBookPage from "./pages/OneBookPage";
 import BooksPage from "./pages/BooksPage";
-import ReviewPage from "./pages/ReviewPage";
+import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import Layout from "./components/Layout";
 
@@ -20,16 +19,12 @@ const router = createBrowserRouter([
         element: <BooksPage />
     },
     {
-        path: "/onebook",
-        element: <OneBookPage />
-    },
-    {
-        path: "/review",
-        element: <ReviewPage />
-    },
-    {
         path: "/profile",
         element: <ProfilePage />
+    },
+    {
+        path: "/login",
+        element: <LoginPage />
     },
         ]
 
