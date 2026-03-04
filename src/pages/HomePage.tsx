@@ -1,9 +1,12 @@
 
 
 const HomePage = () => {
+
+
   return (
     <div>
-        Startsida</div>
+        <h1>Hem</h1>
+    </div>
   )
 }
 
