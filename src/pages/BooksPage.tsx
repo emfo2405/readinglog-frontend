@@ -6,7 +6,7 @@ function BooksPage() {
   const [book, setBook] = useState<Book[]>([])
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState<string | "harry potter">("harry potter")
+  const [query, setQuery] = useState<string | "subject:fiction">("subject:fiction")
 
   useEffect(() => {
     getBooks(query);
@@ -16,7 +16,7 @@ function BooksPage() {
 const getBooks = async (query: string) => {
   try {
     setLoading(true);
-    const resp = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${query}&maxResults=20&key=${API_KEY}`)
+    const resp = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${query}&orderBy=relevance&key=${API_KEY}`)
     setLoading(false);
 
     if(!resp.ok) {
