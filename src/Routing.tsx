@@ -4,6 +4,7 @@ import BooksPage from "./pages/BooksPage";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const router = createBrowserRouter([
     {
@@ -20,7 +21,12 @@ const router = createBrowserRouter([
     },
     {
         path: "/profile",
-        element: <ProfilePage />
+        element: (
+            <ProtectedRoute>
+           <ProfilePage /> 
+            </ProtectedRoute>
+        )
+        
     },
     {
         path: "/login",
