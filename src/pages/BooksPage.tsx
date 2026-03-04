@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Book } from "../types/book.types";
+import BookComponent from "../components/BookComponent";
 const API_KEY = import.meta.env.VITE_GOOGLE_BOOKS_KEY
 
 function BooksPage() {
@@ -45,15 +46,7 @@ const getBooks = async (query: string) => {
     {loading && <p className="loading">Läser in böcker...</p>}
     {error && <p className="error">{error}</p>}
     {book.map((book) => (
-        <div>
-        <h2>{book.volumeInfo.title}</h2>
-        <h3>{book.volumeInfo.authors}</h3>
-        <img src={book.volumeInfo.imageLinks?.thumbnail}></img>
-        <p>Antal sidor: {book.volumeInfo.pageCount}</p>
-        <p>Typ av bok: {book.volumeInfo.printType}</p>
-        <p>Kategori: {book.volumeInfo.mainCategory}</p>
-        <p>Betyg: {book.volumeInfo.averageRating}</p>
-</div>
+        <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} pageCount={book.volumeInfo.pageCount} printType={book.volumeInfo.printType} category={book.volumeInfo.mainCategory} rating={book.volumeInfo.averageRating} />
     ))}
     </>
   )
