@@ -1,11 +1,19 @@
 $menu-color: rgb(171, 193, 176);
+$main-color: #f8f0e8;
+$pink-color: #bd8787;
 
 #menu {
-    background-color: rgb(171, 193, 176);
+    
+
+    img {
+        height: auto;
+        width: 60px;
+    }
 
     ul {
         list-style-type: none;
         display: flex;
+        border-bottom: 2px solid $pink-color;
     }
 
     li {
@@ -15,11 +23,29 @@ $menu-color: rgb(171, 193, 176);
     li a{
         text-decoration: none;
         color: black;
-        padding: 7px;
+        padding: 10px;
+        border: 2px solid $main-color;
 
         &:hover {
-            background-color: darken($menu-color, 20%);
+            border: 2px solid $pink-color;
+            border-radius: 17px;
         }
+    }
+
+    .active {
+            border: 2px solid $pink-color;
+            border-radius: 17px;
     }
 }
 
+#loginPlacement {
+    margin-left: auto;
+}
+
+.logout {
+    background-color: $pink-color;
+    padding: 10px;
+    border-radius: 17px;
+    border: none;
+    margin-top: -10px;
+}
