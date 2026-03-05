@@ -1,0 +1,25 @@
+$menu-color: rgb(171, 193, 176);
+
+#menu {
+    background-color: rgb(171, 193, 176);
+
+    ul {
+        list-style-type: none;
+        display: flex;
+    }
+
+    li {
+        padding: 20px;
+    }
+
+    li a{
+        text-decoration: none;
+        color: black;
+        padding: 7px;
+
+        &:hover {
+            background-color: darken($menu-color, 20%);
+        }
+    }
+}
+
