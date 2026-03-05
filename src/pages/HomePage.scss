@@ -1,0 +1,56 @@
+$menu-color: rgb(171, 193, 176);
+$main-color: #f8f0e8;
+$pink-color: #bd8787;
+$heading-color: #b97b7b;
+$poppins: "Poppins", sans-serif;
+$calistoga: "Calistoga", serif;
+
+h1 {
+    text-align: center;
+    font-family: $calistoga;
+    color: $heading-color;
+      font-weight: 400;
+  font-style: normal;
+  font-size: 540%;
+  text-shadow: 2px 2px 0px darken($heading-color, 20%);
+  z-index: 2;
+}
+
+.startHeader {
+    display: flex;
+    width: 80%;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: -92px;
+    padding-bottom: 50px;
+
+    img{
+       width: 350px;
+       border-radius: 15px;
+        z-index: -1;
+        border: 2px solid $pink-color;
+    }
+
+    p {
+        margin: 30px;
+        color: darken($heading-color, 11%);
+        font-family: $poppins;
+    }
+    
+}
+
+.startBook {
+
+    h2 {
+        color: $heading-color;
+        font-family: $calistoga;
+        font-weight: 400;
+        font-size: 180%;
+        text-align: center;
+    }
+
+    .bookList {
+        background-color: $pink-color;
+    }
+}

@@ -1,51 +1,50 @@
 import { useEffect, useState } from "react"
 import type { Book } from "../types/book.types";
 import BookComponent from "../components/BookComponent";
-const API_KEY = import.meta.env.VITE_GOOGLE_BOOKS_KEY
+import { getBooks } from "../apiReq/GoogleBooks";
+
 
 function BooksPage() {
   const [book, setBook] = useState<Book[]>([])
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState<string>("")
+  const [query, setQuery] = useState<string>("");
+
   const defaultQuery = "subject:fiction"
+  const results = 20;
 
   useEffect(() => {
-    getBooks(defaultQuery);
+    loadBooks(defaultQuery, results);
 }, []);
 
 //Funktion för att göra en sökning
 const searchForm = ((event:any) => {
     event.preventDefault();
 
-    getBooks(query);
+    loadBooks(query, results);
 })
 
-//Funktion för att hämta in böcker från Google books api
-const getBooks = async (query: string) => {
+//Funktion för att ladda in böckerna från google books api
+const loadBooks = async (query: string, results: number) => {
+
+
+
   try {
-    setLoading(true);
-    const resp = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${query}&orderBy=relevance&key=${API_KEY}`)
+      setLoading(true);
 
-    if(!resp.ok) {
-      throw Error;
-    } else {
-      const data = await resp.json();
+      const books = await getBooks(query, results);
 
-      setBook(data.items || []);
+      setBook(books);
       setError(null);
 
-    }
-
-  } catch(error){
-    console.error("Något gick fel: ", error);
-    setError("Något gick fel när böckerna skulle läsas in, försök igen senare...");
-
+  } catch (error) {
+    setError("Något gick fel när böckerna skulle läsas in...")
   } finally {
     setLoading(false);
   }
-
 }
+
+
 
   return (
     <>

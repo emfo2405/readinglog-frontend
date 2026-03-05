@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom"
 import './Header.scss'
 import { useAuth } from "../context/AuthContext"
-import logo from "../assets/favicon-32x32.png"
 
 const Header = () => {
 
@@ -10,7 +9,7 @@ const Header = () => {
   return (
     <div id="menu">
         <ul id="menuList">
-          <img src={logo}></img>
+          <img src="/favicon-32x32.png"></img>
             <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/">Startsida</NavLink></li>
             <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/books">Böcker</NavLink></li>
             <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/profile">Profil</NavLink></li>

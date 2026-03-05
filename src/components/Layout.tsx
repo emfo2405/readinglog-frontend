@@ -9,7 +9,7 @@ const Layout = () => {
             <Outlet />
         </main>
         <footer>
-            Footer
+            Bokcirkeln <br /> est. 2026
         </footer>
     </div>
   )

@@ -2,3 +2,10 @@
 body {
     background-color: #f8f0e8;
 }
+
+footer {
+    font-family: "poppins", sans-serif;
+    border-top: 2px solid #bd8787;
+    text-align: center;
+    padding: 10px;
+}
