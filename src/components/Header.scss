@@ -1,13 +1,18 @@
 $menu-color: rgb(171, 193, 176);
 $main-color: #f8f0e8;
 $pink-color: #bd8787;
+$poppins: "Poppins", sans-serif;
+$chewy: "Chewy", system-ui;
+
 
 #menu {
+    font-family: $poppins;
     
 
     img {
         height: auto;
         width: 60px;
+        margin-right: 25px;
     }
 
     ul {
