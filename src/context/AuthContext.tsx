@@ -50,22 +50,23 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
 
     //Funktion för att kontrollera giltig token
     const checkToken = async () => {
-        const token = localStorage.getItem("token");
+        const refresh = localStorage.getItem("refresh");
 
-        if(!token) {
+        if(!refresh) {
             return
         }
 
         try {
-            const res = await fetch ("https://readinglog-65ok.onrender.com/api/profile/", {
-                method: "GET",
+            const res = await fetch ("https://readinglog-65ok.onrender.com/api/refresh/", {
+                method: "POST",
                 headers: {
                     "Content-type": "application/json",
-                    "Authorization": "Bearer " + token
-                }
+                },
+                body: JSON.stringify({ refresh })
             });
 
             if(!res.ok) {
+            localStorage.removeItem("refresh");
             localStorage.removeItem("token");
             setUser(null);
             return;
@@ -75,6 +76,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
             setUser(data);
 
         } catch(error) {
+            localStorage.removeItem("refresh");
             localStorage.removeItem("token");
             setUser(null);
         }
