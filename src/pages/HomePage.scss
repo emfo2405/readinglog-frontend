@@ -2,10 +2,11 @@ $menu-color: rgb(171, 193, 176);
 $main-color: #f8f0e8;
 $pink-color: #bd8787;
 $heading-color: #b97b7b;
+$grey-text: rgb(71, 69, 69);
 $poppins: "Poppins", sans-serif;
 $calistoga: "Calistoga", serif;
 
-h1 {
+.mainHeading {
     text-align: center;
     font-family: $calistoga;
     color: $heading-color;
@@ -42,6 +43,31 @@ h1 {
 
 .startBook {
 
+    .buttonDiv {
+        background-color: $pink-color;
+        padding-bottom: 20px;
+        margin-bottom: 50px;
+    }
+
+    .toBooks {
+            padding: 10px;
+            text-align: center;
+            width: 120px;
+            display: block;
+            margin: 0 auto;
+            text-decoration: none;
+            color: $grey-text;
+            background-color: $main-color;
+            border-radius: 20px;
+            border: 2px solid $main-color;
+
+            &:hover {
+                border: 2px solid $main-color;
+                background-color: $pink-color;
+                color: $main-color;
+            }
+        }
+
     h2 {
         color: $heading-color;
         font-family: $calistoga;
@@ -52,5 +78,34 @@ h1 {
 
     .bookList {
         background-color: $pink-color;
+        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 30px;
+
+        img {
+            padding-top: 20px;
+        }
+
+        h2 {
+            font-size: 130%;
+        }
+
+        h3 {
+            color: $grey-text;
+            font-family: $poppins;
+            font-weight: 400;
+        }
+
+
+        
+
+        .bookDisplay {
+            width: 220px;
+            margin: 10px;
+            background-color: #f8f0e8;
+            border-radius: 20px;
+            text-align: center;
+        }
     }
 }
