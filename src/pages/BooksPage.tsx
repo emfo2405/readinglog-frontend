@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import type { Book } from "../types/book.types";
 import BookComponent from "../components/BookComponent";
 import { getBooks } from "../apiReq/GoogleBooks";
-
+import './BooksPage.scss'
 
 function BooksPage() {
   const [book, setBook] = useState<Book[]>([])
@@ -11,7 +11,7 @@ function BooksPage() {
   const [query, setQuery] = useState<string>("");
 
   const defaultQuery = "subject:fiction"
-  const results = 20;
+  const results = 12;
 
   useEffect(() => {
     loadBooks(defaultQuery, results);
@@ -50,16 +50,18 @@ const loadBooks = async (query: string, results: number) => {
     <>
     <h1>Våra böcker</h1>
 
-    <form onSubmit={searchForm}>
+    <form className="searchForm" onSubmit={searchForm}>
     <label htmlFor="search">Sök på en bok:</label>
-    <input type="text" id="search" name="search" placeholder="Skriv in en sökfras..." value={query} onChange={(e) => setQuery(e.target.value)}></input>
-    <input type="submit" value="Sök"></input>
+    <input className="searchInput" type="text" id="search" name="search" placeholder="Skriv in en sökfras..." value={query} onChange={(e) => setQuery(e.target.value)}></input>
+    <input className="searchButton" type="submit" value="Sök"></input>
     </form>
 
     {loading && <p className="loading">Läser in böcker...</p>}
     {error && <p className="error">{error}</p>}
-    {book.map((book) => (
+    {book.map((book) => (<>
         <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} pageCount={book.volumeInfo.pageCount} printType={book.volumeInfo.printType} category={book.volumeInfo.mainCategory} rating={book.volumeInfo.averageRating} />
+        
+        </>
     ))}
     </>
   )

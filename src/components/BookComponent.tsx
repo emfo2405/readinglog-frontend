@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 type BookProps = {
     id: string;
     title: string;
@@ -19,6 +21,8 @@ function BookComponent({id, title, authors, image, pageCount, printType, categor
         {printType && <p>Typ av bok: {printType}</p>}
         {category && <p>Kategori: {category}</p>}
         {rating && <p>Betyg: {rating}</p>}
+
+        <Link to={`/books/${id}`} className="showPost">Visa hela inlägget</Link>
 </div>
     );
 }
