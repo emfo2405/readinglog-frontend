@@ -5,7 +5,7 @@ import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postChoices, getReadingStatus } from "../apiReq/ReadingLogApi";
+import { postChoices, getReadingStatus, updateReadingStatus } from "../apiReq/ReadingLogApi";
 
 function OneBookPage() {
 //Skapar variabler för bok-id och hämtar in användaren
@@ -17,6 +17,7 @@ function OneBookPage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [inputError, setInputError] = useState<ErrorData>({});
+  const [statusExists, setStatusExists] = useState<any | null>(null);
 
   const [formData, setFormData] = useState({status: "", pages_read: 0, started_at: new Date(), finished_at: new Date()});
 
@@ -43,6 +44,7 @@ const validateInput = ((data: newReadingChoice) => {
 //Hantera inskickningen av formulär för lässtatus
   const handleSubmit = async(event:any) => {
     event.preventDefault();
+
     
 //Om inte bok-id eller användare finns dyker felmeddelande upp
     if(!user || !id) {
@@ -61,13 +63,21 @@ const validateInput = ((data: newReadingChoice) => {
 
         if(Object.keys(validationErrors).length > 0){
             setInputError(validationErrors);
+            return;
         } else {
             setInputError({});
         }
 
         try {
+            if(statusExists) {
+                console.log(statusExists)
+                await updateReadingStatus(statusExists.id, newReadingChoice);
+                console.log("Lässtatus uppdaterad");
+            } else {
             await postChoices(newReadingChoice);
-            console.log("Lässtatus skapas!")
+            console.log("Lässtatus skapas!")    
+            }
+
         } catch(error) {
             console.error(error)
         }
@@ -79,8 +89,37 @@ const validateInput = ((data: newReadingChoice) => {
     if (id) {
           loadBooks(id);  
     }
-
 }, [id]);
+
+//Hämta in lässtatus för en specifik bok och användare
+useEffect(() => {
+    const getReadingStatusFromUser = async () => {
+    if(!user || !id) return;
+
+    try{
+        const getStatus = await getReadingStatus();
+        //Filtrera på bokens id och den inloggade användaren
+        const findStatus = getStatus.find(
+            (status) =>  status.google_book_id === id
+        );
+
+    if(findStatus) {
+        setFormData({
+            status: findStatus.status,
+            pages_read: findStatus.pages_read ? findStatus.pages_read : 0,
+            started_at: findStatus.started_at ? new Date(findStatus.started_at) : new Date(),
+            finished_at: findStatus.finished_at ? new Date(findStatus.finished_at) : new Date()
+        });
+        setStatusExists(findStatus);
+    }
+    } catch (error) {
+        console.error("Kunde inte läsa in status för boken")
+    }   
+    };
+    getReadingStatusFromUser();
+
+}, [id, user]);
+
 
 
 //Funktion för att ladda in boken från google books api
@@ -140,7 +179,7 @@ const loadBooks = async (id:string) => {
         <label htmlFor='finishedAt'>Avslutades:</label><br/>
         <input type='date' id='finishedAt' name='finishedAt' value={formData.finished_at ? formData.finished_at.toISOString().split("T")[0]: ""} onChange={(e) => setFormData({...formData, finished_at: new Date(e.target.value) })}></input><br/>
 
-        <input type="submit" value="Skapa"></input>
+        <input type="submit" value={statusExists ? "Uppdatera" : "Lägg till"}></input>
 </form>
         </div>
     )}
