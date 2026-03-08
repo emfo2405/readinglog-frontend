@@ -20,9 +20,30 @@ function OneBookPage() {
 
   const [formData, setFormData] = useState({status: "", pages_read: 0, started_at: new Date(), finished_at: new Date()});
 
+//Validera input
+const validateInput = ((data: newReadingChoice) => {
+    const validationErrors: ErrorData = {};
+    const pageCount = book?.volumeInfo?.pageCount;
+
+    if(data.status !== "READ" && data.status !== "READING" && data.status !== "TOREAD") {
+        validationErrors.status = "Välj ett av alternativen"
+    }
+
+    if(data.pages_read && data.pages_read < 0) {
+        validationErrors.pages_read = "Antalet sidor kan inte vara negativt"
+    }
+
+    if( pageCount && data.pages_read && data.pages_read > pageCount){
+        validationErrors.pages_read = "Antalet lästa sidor kan inte vara fler än vad boken har"
+    }
+
+    return validationErrors;
+})
+
 //Hantera inskickningen av formulär för lässtatus
   const handleSubmit = async(event:any) => {
     event.preventDefault();
+    
 //Om inte bok-id eller användare finns dyker felmeddelande upp
     if(!user || !id) {
         console.error("Användare eller bok-id saknas");
@@ -35,6 +56,13 @@ function OneBookPage() {
             pages_read: formData.pages_read,
             started_at: formData.started_at.toISOString().split("T")[0],
             finished_at: formData.finished_at.toISOString().split("T")[0]
+        }
+        const validationErrors = validateInput(newReadingChoice);
+
+        if(Object.keys(validationErrors).length > 0){
+            setInputError(validationErrors);
+        } else {
+            setInputError({});
         }
 
         try {
@@ -95,9 +123,16 @@ const loadBooks = async (id:string) => {
                 <option value="READ">Läst</option>
             </select>
 
-            
+        {inputError.status && (
+            <p>{inputError.status}</p>
+        )}
+ 
         <label htmlFor='pagesRead'>Antal sidor lästa:</label><br/>
         <input type='number' id='pagesRead' name='pagesRead' value={formData.pages_read} onChange={(e) => setFormData({...formData, pages_read: Number(e.target.value) })}></input><br/>
+
+        {inputError.pages_read && (
+            <p>{inputError.pages_read}</p>
+        )}
 
         <label htmlFor='startedAt'>Började läsa:</label><br/>
         <input type='date' id='startedAt' name='startedAt' value={formData.started_at ? formData.started_at.toISOString().split("T")[0]: ""} onChange={(e) => setFormData({...formData, started_at: new Date(e.target.value) })}></input><br/>
