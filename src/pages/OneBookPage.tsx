@@ -5,7 +5,7 @@ import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postChoices, getReadingStatus, updateReadingStatus } from "../apiReq/ReadingLogApi";
+import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus } from "../apiReq/ReadingLogApi";
 
 function OneBookPage() {
 //Skapar variabler för bok-id och hämtar in användaren
@@ -69,6 +69,7 @@ const validateInput = ((data: newReadingChoice) => {
         }
 
         try {
+            setLoading(true);
             if(statusExists) {
                 console.log(statusExists)
                 await updateReadingStatus(statusExists.id, newReadingChoice);
@@ -82,6 +83,19 @@ const validateInput = ((data: newReadingChoice) => {
             console.error(error)
         }
     
+  }
+
+  //Hantera ett klick på radera-knappen
+  const handleDelete = async() => {
+    try {
+        setLoading(true);
+        await deleteReadingStatus(statusExists.id);
+        setStatusExists(null);
+        setFormData({status: "", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+
+    }catch(error) {
+        console.error("Lässtatusen kunde inte tas bort")
+    }
   }
 
   //Om bok-id finns laddas den boken in
@@ -180,6 +194,11 @@ const loadBooks = async (id:string) => {
         <input type='date' id='finishedAt' name='finishedAt' value={formData.finished_at ? formData.finished_at.toISOString().split("T")[0]: ""} onChange={(e) => setFormData({...formData, finished_at: new Date(e.target.value) })}></input><br/>
 
         <input type="submit" value={statusExists ? "Uppdatera" : "Lägg till"}></input>
+        
+        {statusExists &&(
+          <button type="button" onClick={handleDelete}>Ta bort</button>  
+        )}
+        
 </form>
         </div>
     )}
