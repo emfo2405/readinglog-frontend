@@ -16,20 +16,19 @@ export interface Book {
 export interface ReadingChoices {
     id: number;
     userId: string;
-    bookId: string;
+    google_book_id: string;
     status: string;
     pages_read?: number;
-    started_at?: Date;
-    finished_at?: Date; 
+    started_at?: string;
+    finished_at?: string; 
 }
 
 export interface newReadingChoice {
-    userId: string;
-    bookId: string;
+    google_book_id: string;
     status: string;
     pages_read?: number;
-    started_at?: Date;
-    finished_at?: Date; 
+    started_at?: string;
+    finished_at?: string; 
 }
 
 export interface ErrorData {

@@ -5,12 +5,14 @@ import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postChoices } from "../apiReq/ReadingLogApi";
+import { postChoices, getReadingStatus } from "../apiReq/ReadingLogApi";
 
 function OneBookPage() {
+//Skapar variabler för bok-id och hämtar in användaren
     const {id} = useParams();
     const {user} = useAuth();
 
+//Skapar states för bok, laddning, error och formulärdata
   const [book, setBook] = useState<Book>()
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -18,30 +20,33 @@ function OneBookPage() {
 
   const [formData, setFormData] = useState({status: "", pages_read: 0, started_at: new Date(), finished_at: new Date()});
 
-  //Hantera inskickningen av formulär för lässtatus
+//Hantera inskickningen av formulär för lässtatus
   const handleSubmit = async(event:any) => {
     event.preventDefault();
-
+//Om inte bok-id eller användare finns dyker felmeddelande upp
     if(!user || !id) {
         console.error("Användare eller bok-id saknas");
-    } else {
-        const newChoice: newReadingChoice = {
-            userId: user.id,
-            bookId: id,
+        return;
+//Om bok-id och användare finns läggs en lässtatus till som new choice och skickas med postChoices
+    } 
+        const newReadingChoice: newReadingChoice = {
+            google_book_id: id,
             status: formData.status,
             pages_read: formData.pages_read,
-            started_at: formData.started_at,
-            finished_at: formData.finished_at
+            started_at: formData.started_at.toISOString().split("T")[0],
+            finished_at: formData.finished_at.toISOString().split("T")[0]
         }
 
         try {
-            await postChoices(newChoice)
+            await postChoices(newReadingChoice);
+            console.log("Lässtatus skapas!")
         } catch(error) {
             console.error(error)
         }
-    }
+    
   }
 
+  //Om bok-id finns laddas den boken in
   useEffect(() => {
     if (id) {
           loadBooks(id);  
@@ -50,11 +55,8 @@ function OneBookPage() {
 }, [id]);
 
 
-//Funktion för att ladda in böckerna från google books api
+//Funktion för att ladda in boken från google books api
 const loadBooks = async (id:string) => {
-
-
-
   try {
       setLoading(true);
 
@@ -80,14 +82,14 @@ const loadBooks = async (id:string) => {
     {error && <p className="error">{error}</p>}
     {book && (<>
         <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} pageCount={book.volumeInfo.pageCount} printType={book.volumeInfo.printType} category={book.volumeInfo.mainCategory} rating={book.volumeInfo.averageRating} showButton = {false}/>
-        
         </>
     )}
 
     {user && (
         <div>
+            <form onSubmit={handleSubmit}>
             <label htmlFor="status">Välj en lässtatus</label>
-            <select id="status" name="status" form="statusForm" value={formData.status} onChange={(e) => setFormData({...formData, status: e.target.value})}>
+            <select id="status" name="status" value={formData.status} onChange={(e) => setFormData({...formData, status: e.target.value})}>
                 <option value="TOREAD">Vill läsa</option>
                 <option value="READING">Läser</option>
                 <option value="READ">Läst</option>
@@ -104,7 +106,7 @@ const loadBooks = async (id:string) => {
         <input type='date' id='finishedAt' name='finishedAt' value={formData.finished_at ? formData.finished_at.toISOString().split("T")[0]: ""} onChange={(e) => setFormData({...formData, finished_at: new Date(e.target.value) })}></input><br/>
 
         <input type="submit" value="Skapa"></input>
-
+</form>
         </div>
     )}
     </>
