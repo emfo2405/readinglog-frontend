@@ -15,11 +15,26 @@ export interface Book {
 
 export interface ReadingChoices {
     id: number;
-    username: string;
     userId: string;
     bookId: string;
-    status?: string;
+    status: string;
     pages_read?: number;
     started_at?: Date;
     finished_at?: Date; 
+}
+
+export interface newReadingChoice {
+    userId: string;
+    bookId: string;
+    status: string;
+    pages_read?: number;
+    started_at?: Date;
+    finished_at?: Date; 
+}
+
+export interface ErrorData {
+    status?: string;
+    pages_read?: string;
+    started_at?: string;
+    finished_at?: string;
 }
