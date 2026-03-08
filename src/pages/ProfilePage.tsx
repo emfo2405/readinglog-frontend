@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { useAuth } from "../context/AuthContext"
 
 function ProfilePage() {
+
 
   const {user} = useAuth();
 

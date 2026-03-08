@@ -15,7 +15,11 @@ export interface Book {
 
 export interface ReadingChoices {
     id: number;
-    userId: string;
+    user: {
+        id: number,
+        email: string,
+        username: string
+    }
     google_book_id: string;
     status: string;
     pages_read?: number;
