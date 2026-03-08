@@ -73,3 +73,21 @@ export const updateReadingStatus = async (id: number, newReadingChoice: newReadi
       return data;
     }
 }
+
+//Funktion för att radera ett inlägg
+export const deleteReadingStatus = async (id:number) => {
+    const token = localStorage.getItem("token");
+
+    const resp = await fetch(`https://readinglog-65ok.onrender.com/api/readingstatus/${id}/`,
+         {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+         } 
+    )
+    if(!resp.ok) {
+      throw new Error("Något gick fel med att radera lässtatus");
+    }
+}
