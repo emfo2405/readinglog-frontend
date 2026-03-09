@@ -74,7 +74,7 @@ export const updateReadingStatus = async (id: number, newReadingChoice: newReadi
     }
 }
 
-//Funktion för att radera ett inlägg
+//Funktion för att radera ett inlägg för lässtatus
 export const deleteReadingStatus = async (id:number) => {
     const token = localStorage.getItem("token");
 
@@ -91,3 +91,4 @@ export const deleteReadingStatus = async (id:number) => {
       throw new Error("Något gick fel med att radera lässtatus");
     }
 }
+

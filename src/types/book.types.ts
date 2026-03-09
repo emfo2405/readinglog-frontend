@@ -41,3 +41,22 @@ export interface ErrorData {
     started_at?: string;
     finished_at?: string;
 }
+
+export interface ReviewData {
+        id: number;
+    user: {
+        id: number,
+        email: string,
+        username: string
+    }
+    google_book_id: string;
+    content?: string;
+    review: number;
+    created_at: string;
+}
+
+export interface newReviewData {
+    google_book_id: string;
+    content?: string;
+    review: number;
+}
