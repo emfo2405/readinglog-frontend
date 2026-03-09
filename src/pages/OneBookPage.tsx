@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react"
-import type { Book, ErrorData, newReadingChoice } from "../types/book.types";
+import type { Book, ErrorData, newReadingChoice, newReviewData } from "../types/book.types";
 import BookComponent from "../components/BookComponent";
 import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus } from "../apiReq/ReadingLogApi";
+import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus, postReview } from "../apiReq/ReadingLogApi";
 
 function OneBookPage() {
 //Skapar variabler för bok-id och hämtar in användaren
@@ -19,7 +19,9 @@ function OneBookPage() {
   const [inputError, setInputError] = useState<ErrorData>({});
   const [statusExists, setStatusExists] = useState<any | null>(null);
 
-  const [formData, setFormData] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+  const [newStatus, setNewStatus] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+  const [newReview, setNewReview] = useState({review: 0, content: ""});
+
 
 //Validera input
 const validateInput = ((data: newReadingChoice) => {
@@ -41,11 +43,35 @@ const validateInput = ((data: newReadingChoice) => {
     return validationErrors;
 })
 
-//Hantera inskickningen av formulär för lässtatus
-  const handleSubmit = async(event:any) => {
+//Hantera inskickning av formulär för recension
+const handleReviewSubmit = async(event:any) => {
     event.preventDefault();
+//Om inte bok-id eller användare finns dyker felmeddelande upp
+    if(!user || !id) {
+        console.error("Användare eller bok-id saknas");
+        return;   
+    }
+//Om bok-id och användare finns läggs en recension till som newReview och skickas med postReview
+const newReviewData: newReviewData = {
+    google_book_id: id,
+    review: newReview.review,
+    content: newReview.content
+}
 
-    
+try {
+setLoading(true)
+await postReview(newReviewData);
+console.log("Recension skickad")
+}catch(error) {
+console.error(error)
+}
+}
+
+
+
+//Hantera inskickningen av formulär för lässtatus
+  const handleStatusSubmit = async(event:any) => {
+    event.preventDefault();
 //Om inte bok-id eller användare finns dyker felmeddelande upp
     if(!user || !id) {
         console.error("Användare eller bok-id saknas");
@@ -54,10 +80,10 @@ const validateInput = ((data: newReadingChoice) => {
     } 
         const newReadingChoice: newReadingChoice = {
             google_book_id: id,
-            status: formData.status,
-            pages_read: formData.pages_read,
-            started_at: formData.started_at.toISOString().split("T")[0],
-            finished_at: formData.finished_at.toISOString().split("T")[0]
+            status: newStatus.status,
+            pages_read: newStatus.pages_read,
+            started_at: newStatus.started_at.toISOString().split("T")[0],
+            finished_at: newStatus.finished_at.toISOString().split("T")[0]
         }
         const validationErrors = validateInput(newReadingChoice);
 
@@ -82,16 +108,15 @@ const validateInput = ((data: newReadingChoice) => {
         } catch(error) {
             console.error(error)
         }
-    
   }
 
   //Hantera ett klick på radera-knappen
-  const handleDelete = async() => {
+  const handleStatusDelete = async() => {
     try {
         setLoading(true);
         await deleteReadingStatus(statusExists.id);
         setStatusExists(null);
-        setFormData({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+        setNewStatus({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
 
     }catch(error) {
         console.error("Lässtatusen kunde inte tas bort")
@@ -118,7 +143,7 @@ useEffect(() => {
         );
 
     if(findStatus) {
-        setFormData({
+        setNewStatus({
             status: findStatus.status,
             pages_read: findStatus.pages_read ? findStatus.pages_read : 0,
             started_at: findStatus.started_at ? new Date(findStatus.started_at) : new Date(),
@@ -168,9 +193,9 @@ const loadBooks = async (id:string) => {
 
     {user && (
         <div>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleStatusSubmit}>
             <label htmlFor="status">Välj en lässtatus</label>
-            <select id="status" name="status" value={formData.status} onChange={(e) => setFormData({...formData, status: e.target.value})}>
+            <select id="status" name="status" value={newStatus.status} onChange={(e) => setNewStatus({...newStatus, status: e.target.value})}>
                 <option value="TOREAD">Vill läsa</option>
                 <option value="READING">Läser</option>
                 <option value="READ">Läst</option>
@@ -181,27 +206,43 @@ const loadBooks = async (id:string) => {
         )}
  
         <label htmlFor='pagesRead'>Antal sidor lästa:</label><br/>
-        <input type='number' id='pagesRead' name='pagesRead' value={formData.pages_read} onChange={(e) => setFormData({...formData, pages_read: Number(e.target.value) })}></input><br/>
+        <input type='number' id='pagesRead' name='pagesRead' value={newStatus.pages_read} onChange={(e) => setNewStatus({...newStatus, pages_read: Number(e.target.value) })}></input><br/>
 
         {inputError.pages_read && (
             <p>{inputError.pages_read}</p>
         )}
 
         <label htmlFor='startedAt'>Började läsa:</label><br/>
-        <input type='date' id='startedAt' name='startedAt' value={formData.started_at ? formData.started_at.toISOString().split("T")[0]: ""} onChange={(e) => setFormData({...formData, started_at: new Date(e.target.value) })}></input><br/>
+        <input type='date' id='startedAt' name='startedAt' value={newStatus.started_at ? newStatus.started_at.toISOString().split("T")[0]: ""} onChange={(e) => setNewStatus({...newStatus, started_at: new Date(e.target.value) })}></input><br/>
 
         <label htmlFor='finishedAt'>Avslutades:</label><br/>
-        <input type='date' id='finishedAt' name='finishedAt' value={formData.finished_at ? formData.finished_at.toISOString().split("T")[0]: ""} onChange={(e) => setFormData({...formData, finished_at: new Date(e.target.value) })}></input><br/>
+        <input type='date' id='finishedAt' name='finishedAt' value={newStatus.finished_at ? newStatus.finished_at.toISOString().split("T")[0]: ""} onChange={(e) => setNewStatus({...newStatus, finished_at: new Date(e.target.value) })}></input><br/>
 
         <input type="submit" value={statusExists ? "Uppdatera" : "Lägg till"}></input>
         
         {statusExists &&(
-          <button type="button" onClick={handleDelete}>Ta bort</button>  
+          <button type="button" onClick={handleStatusDelete}>Ta bort</button>  
         )}
         
 </form>
         </div>
     )}
+
+
+{user && (<div>
+    <form onSubmit={handleReviewSubmit}>
+    <label htmlFor="review">Betyg:</label>
+    <input type="number" id="review" name="review"></input>
+
+    <label htmlFor="content">Kommentar:</label>
+    <input type="text" id="content" name="content"></input>    
+
+    <input type="submit" value="Lägg till"></input>    
+    </form>
+
+</div>
+
+)}
     </>
   )
 }

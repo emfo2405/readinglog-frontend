@@ -1,4 +1,4 @@
-import type { ReadingChoices, newReadingChoice } from "../types/book.types";
+import type { ReadingChoices, newReadingChoice, ReviewData, newReviewData } from "../types/book.types";
 
 //Funktion för posta en reading status
 export const postChoices = async (newReadingChoice: newReadingChoice) => {
@@ -91,4 +91,35 @@ export const deleteReadingStatus = async (id:number) => {
       throw new Error("Något gick fel med att radera lässtatus");
     }
 }
+
+
+
+//Funktion för posta en recension
+export const postReview = async (newReviewData: newReviewData) => {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        throw new Error("Ingen token hittades");
+    }
+
+    const resp = await fetch(`https://readinglog-65ok.onrender.com/api/review/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(newReviewData)
+    });
+          const data = await resp.json();
+
+    if(!resp.ok) {
+      console.error("POST error:", data);  
+      throw new Error("Något gick fel med att posta en recension");
+      
+    } 
+      return data;
+    
+}
+
 
