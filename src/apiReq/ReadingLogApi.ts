@@ -123,3 +123,26 @@ export const postReview = async (newReviewData: newReviewData) => {
 }
 
 
+//Funktion för att hämta in recension från readinglog api
+export const getReview = async (): Promise<ReviewData[]> => {
+    const token = localStorage.getItem("token");
+
+    const resp = await fetch(`https://readinglog-65ok.onrender.com/api/review/`,
+         {
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+         } 
+    )
+
+    if(!resp.ok) {
+      throw new Error("Något gick fel med att läsa in recension");
+    } else {
+      const data = await resp.json();
+
+      return data;
+    }
+}
+
+
