@@ -19,7 +19,7 @@ function OneBookPage() {
   const [inputError, setInputError] = useState<ErrorData>({});
   const [statusExists, setStatusExists] = useState<any | null>(null);
 
-  const [formData, setFormData] = useState({status: "", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+  const [formData, setFormData] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
 
 //Validera input
 const validateInput = ((data: newReadingChoice) => {
@@ -71,11 +71,11 @@ const validateInput = ((data: newReadingChoice) => {
         try {
             setLoading(true);
             if(statusExists) {
-                console.log(statusExists)
                 await updateReadingStatus(statusExists.id, newReadingChoice);
                 console.log("Lässtatus uppdaterad");
             } else {
-            await postChoices(newReadingChoice);
+            const newStatus = await postChoices(newReadingChoice);
+            setStatusExists(newStatus);
             console.log("Lässtatus skapas!")    
             }
 
@@ -91,7 +91,7 @@ const validateInput = ((data: newReadingChoice) => {
         setLoading(true);
         await deleteReadingStatus(statusExists.id);
         setStatusExists(null);
-        setFormData({status: "", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+        setFormData({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
 
     }catch(error) {
         console.error("Lässtatusen kunde inte tas bort")
