@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react"
-import type { Book, ErrorData, newReadingChoice, newReviewData } from "../types/book.types";
+import type { Book, ErrorData, newReadingChoice, newReviewData, ReviewData } from "../types/book.types";
 import BookComponent from "../components/BookComponent";
+import ReviewComponent from "../components/ReviewComponent";
 import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus, postReview } from "../apiReq/ReadingLogApi";
+import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus, postReview, getReview, updateReviewStatus } from "../apiReq/ReadingLogApi";
 
 function OneBookPage() {
 //Skapar variabler för bok-id och hämtar in användaren
@@ -18,12 +19,14 @@ function OneBookPage() {
   const [error, setError] = useState<string | null>(null);
   const [inputError, setInputError] = useState<ErrorData>({});
   const [statusExists, setStatusExists] = useState<any | null>(null);
+  const [reviewExists, setReviewExists] = useState<any | null>(null);
 
   const [newStatus, setNewStatus] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
   const [newReview, setNewReview] = useState({review: 0, content: ""});
+  const [reviews, setReviews] = useState<ReviewData[]>([]);
 
 
-//Validera input
+//Validera input för en lässtatus
 const validateInput = ((data: newReadingChoice) => {
     const validationErrors: ErrorData = {};
     const pageCount = book?.volumeInfo?.pageCount;
@@ -60,14 +63,24 @@ const newReviewData: newReviewData = {
 
 try {
 setLoading(true)
-await postReview(newReviewData);
+
+if(reviewExists) {
+    await updateReviewStatus(reviewExists.id, newReviewData);
+    const updatedReviews = await getReview();
+    setReviews(updatedReviews.filter(review => review.google_book_id === id));
+    console.log("Recension uppdaterad");
+} else {
+const postedReview = await postReview(newReviewData);
+setReviews([...reviews, postedReview]);
+setReviewExists(postedReview);
+setNewReview({review: 0, content: ""});
 console.log("Recension skickad")
+}
+
 }catch(error) {
 console.error(error)
 }
 }
-
-
 
 //Hantera inskickningen av formulär för lässtatus
   const handleStatusSubmit = async(event:any) => {
@@ -99,6 +112,7 @@ console.error(error)
             if(statusExists) {
                 await updateReadingStatus(statusExists.id, newReadingChoice);
                 console.log("Lässtatus uppdaterad");
+                
             } else {
             const newStatus = await postChoices(newReadingChoice);
             setStatusExists(newStatus);
@@ -157,6 +171,43 @@ useEffect(() => {
     };
     getReadingStatusFromUser();
 
+}, [id, user]);
+
+//Läs in recensioner för den specifika boken
+useEffect(() => {
+    const getReviewForBook = async () => {
+        if(!id) 
+            return;
+
+    try {
+    const getThisReview = await getReview();
+    //Filtrera recensioner på bok-id
+    const findReviews = getThisReview.filter(
+        (review) => review.google_book_id === id
+    )
+
+    if(findReviews) {
+        setReviews(findReviews);
+    }
+
+    //Kontrollera om en recension redan finns för användaren och boken
+    const userReview = findReviews.find(
+        (review) => review.user.id === Number(user?.id)
+    );
+
+    if(userReview) {
+        setNewReview({
+            review: userReview.review,
+            content: userReview.content ? userReview.content : "",
+        });
+        setReviewExists(userReview);
+    }
+
+    } catch(error){
+        console.error("Något gick fel med att läsa in recensioner")
+    }
+    };
+    getReviewForBook();
 }, [id, user]);
 
 
@@ -228,16 +279,26 @@ const loadBooks = async (id:string) => {
         </div>
     )}
 
+{reviews && (
+    <div>
+        {reviews.map((review) => (
+            <>
+            <ReviewComponent key={review.id} id={review.id} review={review.review} content={review.content} createdAt={review.created_at} username={review.user.username} />
+            </>
+        ))}
+    </div>
+)}
+
 
 {user && (<div>
     <form onSubmit={handleReviewSubmit}>
     <label htmlFor="review">Betyg:</label>
-    <input type="number" id="review" name="review"></input>
+    <input type="number" id="review" name="review" value={newReview.review} onChange={(e) => setNewReview({...newReview, review: Number(e.target.value) })}></input>
 
     <label htmlFor="content">Kommentar:</label>
-    <input type="text" id="content" name="content"></input>    
+    <input type="text" id="content" name="content" value={newReview.content} onChange={(e) => setNewReview({...newReview, content: e.target.value })}></input>    
 
-    <input type="submit" value="Lägg till"></input>    
+    <input type="submit" value={reviewExists ? "Uppdatera" : "Lägg till"}></input>    
     </form>
 
 </div>

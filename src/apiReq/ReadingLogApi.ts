@@ -145,4 +145,46 @@ export const getReview = async (): Promise<ReviewData[]> => {
     }
 }
 
+//Funktion för att uppdatera recension från readinglog api
+export const updateReviewStatus = async (id: number, newReviewData: newReviewData) => {
+    const token = localStorage.getItem("token");
+
+    const resp = await fetch(`https://readinglog-65ok.onrender.com/api/review/${id}/`,
+         {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(newReviewData)
+         } 
+    )
+
+    if(!resp.ok) {
+      throw new Error("Något gick fel med att uppdatera recensionen");
+    } else {
+      const data = await resp.json();
+
+      return data;
+    }
+}
+
+//Funktion för att radera ett inlägg för lässtatus
+export const deleteReview = async (id:number) => {
+    const token = localStorage.getItem("token");
+
+    const resp = await fetch(`https://readinglog-65ok.onrender.com/api/review/${id}/`,
+         {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+         } 
+    )
+    if(!resp.ok) {
+      throw new Error("Något gick fel med att radera recensionen");
+    }
+}
+
 
