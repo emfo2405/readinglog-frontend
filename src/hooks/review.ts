@@ -96,6 +96,6 @@ console.error(error)
     }
   };
 
-return {reviewExists, newReview, setNewReview, loading, handleReviewDelete, handleReviewSubmit}
+return {reviewExists, newReview, setNewReview, loading, handleReviewDelete, handleReviewSubmit, reviews}
 
 }

@@ -6,7 +6,10 @@ import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postReview, getReview, updateReviewStatus, deleteReview } from "../apiReq/ReadingLogApi";
+import { readingStatus } from "../hooks/readingStatus";
+import { reviewHooks } from "../hooks/review";
+import StatusForm from "../components/StatusForm";
+import ReviewForm from "../components/ReviewForm";
 
 function OneBookPage() {
 //Skapar variabler för bok-id och hämtar in användaren
@@ -17,6 +20,10 @@ function OneBookPage() {
   const [book, setBook] = useState<Book>()
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
+
+  //Importera logik från hooks 
+  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete} = readingStatus(id, user);
+  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete} = reviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
 const loadBooks = async (id:string) => {
@@ -56,7 +63,7 @@ const loadBooks = async (id:string) => {
 
     {user && (
         <div>
-            
+            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleReviewSubmit} handleStatusDelete={handleReviewDelete} statusExists={statusExists} inputError={inputError} />
         </div>
     )}
 
@@ -75,7 +82,7 @@ const loadBooks = async (id:string) => {
 
 
 {user && (<div>
-
+<ReviewForm newReview={newReview} setNewReview={setNewReview} handleReviewSubmit={handleReviewSubmit} reviewExists={reviewExists} />
 </div>
 
 )}
