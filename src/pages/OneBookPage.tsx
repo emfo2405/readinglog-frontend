@@ -6,7 +6,7 @@ import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus, postReview, getReview, updateReviewStatus } from "../apiReq/ReadingLogApi";
+import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus, postReview, getReview, updateReviewStatus, deleteReview } from "../apiReq/ReadingLogApi";
 
 function OneBookPage() {
 //Skapar variabler för bok-id och hämtar in användaren
@@ -124,13 +124,27 @@ console.error(error)
         }
   }
 
-  //Hantera ett klick på radera-knappen
+  //Hantera ett klick på radera-knappen för lässtatus
   const handleStatusDelete = async() => {
     try {
         setLoading(true);
         await deleteReadingStatus(statusExists.id);
         setStatusExists(null);
         setNewStatus({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
+
+    }catch(error) {
+        console.error("Lässtatusen kunde inte tas bort")
+    }
+  }
+
+//Hantera ett klick på radera-knappen för recension
+  const handleReviewDelete = async() => {
+    try {
+        await deleteReview(reviewExists.id);
+        setReviewExists(null);
+        setNewReview({review: 0, content: ""});
+        const updatedReviews = await getReview();
+    setReviews(updatedReviews.filter(review => review.google_book_id === id));
 
     }catch(error) {
         console.error("Lässtatusen kunde inte tas bort")
@@ -284,6 +298,9 @@ const loadBooks = async (id:string) => {
         {reviews.map((review) => (
             <>
             <ReviewComponent key={review.id} id={review.id} review={review.review} content={review.content} createdAt={review.created_at} username={review.user.username} />
+                        {statusExists &&(
+          <button type="button" onClick={handleReviewDelete}>Ta bort</button>  
+        )} 
             </>
         ))}
     </div>
@@ -298,7 +315,8 @@ const loadBooks = async (id:string) => {
     <label htmlFor="content">Kommentar:</label>
     <input type="text" id="content" name="content" value={newReview.content} onChange={(e) => setNewReview({...newReview, content: e.target.value })}></input>    
 
-    <input type="submit" value={reviewExists ? "Uppdatera" : "Lägg till"}></input>    
+    <input type="submit" value={reviewExists ? "Uppdatera" : "Lägg till"}></input>   
+
     </form>
 
 </div>
