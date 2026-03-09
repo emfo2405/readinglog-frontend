@@ -112,7 +112,6 @@ useEffect(() => {
 
     try{
         const getStatus = await getReadingStatus();
-        console.log(getStatus);
         //Filtrera på bokens id och den inloggade användaren
         const findStatus = getStatus.find(
             (status) =>  status.google_book_id === id && status.user.id === Number(user.id)
