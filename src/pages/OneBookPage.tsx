@@ -6,8 +6,8 @@ import { getBookById } from "../apiReq/GoogleBooks";
 import './BooksPage.scss'
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { readingStatus } from "../hooks/readingStatus";
-import { reviewHooks } from "../hooks/review";
+import { useReadingStatus } from "../hooks/readingStatus";
+import { useReviewHooks } from "../hooks/review";
 import StatusForm from "../components/StatusForm";
 import ReviewForm from "../components/ReviewForm";
 
@@ -22,8 +22,8 @@ function OneBookPage() {
   const [loading, setLoading] = useState<boolean>(false);
 
   //Importera logik från hooks 
-  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete} = readingStatus(id, user);
-  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete} = reviewHooks(id, user);
+  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete} = useReadingStatus(id, user);
+  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete} = useReviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
 const loadBooks = async (id:string) => {
@@ -63,7 +63,7 @@ const loadBooks = async (id:string) => {
 
     {user && (
         <div>
-            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleReviewSubmit} handleStatusDelete={handleReviewDelete} statusExists={statusExists} inputError={inputError} />
+            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} />
         </div>
     )}
 
@@ -72,7 +72,7 @@ const loadBooks = async (id:string) => {
         {reviews.map((review) => (
             <>
             <ReviewComponent key={review.id} id={review.id} review={review.review} content={review.content} createdAt={review.created_at} username={review.user.username} />
-                        {statusExists &&(
+                        {reviewExists &&(
           <button type="button" onClick={handleReviewDelete}>Ta bort</button>  
         )} 
             </>

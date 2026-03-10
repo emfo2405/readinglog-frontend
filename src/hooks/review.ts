@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { newReviewData, ReviewData } from "../types/book.types";
 import { postReview, getReview, updateReviewStatus, deleteReview } from "../apiReq/ReadingLogApi";
 
-export const reviewHooks = (id: string | undefined, user: any) => {
+export const useReviewHooks = (id: string | undefined, user: any) => {
   const [reviewExists, setReviewExists] = useState<any | null>(null);
   const [newReview, setNewReview] = useState({review: 0, content: ""});
   const [reviews, setReviews] = useState<ReviewData[]>([]);
@@ -73,7 +73,10 @@ if(reviewExists) {
 const postedReview = await postReview(newReviewData);
 setReviews([...reviews, postedReview]);
 setReviewExists(postedReview);
-setNewReview({review: 0, content: ""});
+setNewReview({
+    review: postedReview.review,
+    content: postedReview.content ? postedReview.content : ""
+});
 console.log("Recension skickad")
 }
 

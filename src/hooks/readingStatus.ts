@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ErrorData, newReadingChoice } from "../types/book.types";
 import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus} from "../apiReq/ReadingLogApi";
 
-export const readingStatus = (id: string | undefined, user: any) => {
+export const useReadingStatus = (id: string | undefined, user: any) => {
         const [statusExists, setStatusExists] = useState<any | null>(null);
         const [newStatus, setNewStatus] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
         const [inputError, setInputError] = useState<ErrorData>({});
