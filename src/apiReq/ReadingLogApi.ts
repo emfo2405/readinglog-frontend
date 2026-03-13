@@ -200,7 +200,8 @@ export const deleteReview = async (id:number) => {
          } 
     )
     if(!resp.ok) {
-      throw new Error("Något gick fel med att registrera användaren");
+      const errorData = await resp.json();
+      throw errorData;
     }
 }
 

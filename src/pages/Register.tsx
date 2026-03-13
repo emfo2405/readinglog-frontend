@@ -40,8 +40,12 @@ const submitForm = async(event:any) => {
        await registerUser(userInfo);
         console.log("Användare skapad!");
         setUserInfo({username:"", email: "", password:"", password2:""});
-    } catch(error) {
-        console.error(error)
+    } catch(error:any) {
+        setUserError({
+            username: error.username?.[0],
+            email: error.email?.[0],
+            password: error.password?.[0]
+        })
     }
     
 }
