@@ -1,0 +1,65 @@
+$menu-color: rgb(171, 193, 176);
+$main-color: #f8f0e8;
+$pink-color: #bd8787;
+$heading-color: #b97b7b;
+$grey-text: rgb(71, 69, 69);
+$poppins: "Poppins", sans-serif;
+$calistoga: "Calistoga", serif;
+
+.profileBooks {
+    background-color: $pink-color;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+
+    .bookDisplay {
+        width: 200px;
+        margin: 0 auto;
+        text-align: center;
+        background-color: $main-color;
+        margin: 30px;
+        border-radius: 20px;
+        padding-top: 20px;
+
+        img {
+            width: 100px;
+        }
+        a {
+            font-family: $poppins;
+            text-decoration: none;
+            padding: 10px;
+            border: 2px solid $pink-color;
+             border-radius: 20px;
+             color: $grey-text;
+             width: 50%;
+             display: block;
+             margin: 0 auto;
+             margin-top: 30px;
+             margin-bottom: 30px;
+
+             &:hover {
+                background-color: $pink-color;
+                color: $main-color;
+             }
+        }
+    }
+}
+
+.profile {
+    h2 {
+        font-family: $calistoga;
+        font-weight: 400;
+        color: $heading-color;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    h3 {
+        font-family: $poppins;
+        color: $grey-text;
+        font-weight: 400;
+    }
+
+    p, a {
+        font-family: $poppins;
+    }
+}
