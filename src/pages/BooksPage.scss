@@ -41,3 +41,69 @@ h1 {
         }
     }
 }
+
+    .ourBooks {
+        background-color: $pink-color;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px;
+        margin-top: 30px;
+
+        img {
+            padding: 10px;
+            width: 120px;
+            height: 180px;
+            border: 2px solid $pink-color;
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+
+        h2 {
+            font-size: 130%;
+            font-family: $calistoga;
+            font-weight: 400;
+            color: $heading-color;
+            margin-bottom: 0px;
+        }
+
+        h3 {
+            color: $grey-text;
+            font-family: $poppins;
+            font-weight: 400;
+            margin-bottom: 0px;
+            font-size: 120%;
+        }
+
+        p {
+            font-family: $poppins;
+            margin-bottom: 0px;
+        }
+
+        a {
+            font-family: $poppins;
+            text-decoration: none;
+            padding: 10px;
+            border: 2px solid $pink-color;
+             border-radius: 20px;
+             color: $grey-text;
+             width: 50%;
+             display: block;
+             margin: 0 auto;
+             margin-top: 30px;
+             margin-bottom: 30px;
+
+             &:hover {
+                background-color: $pink-color;
+                color: $main-color;
+             }
+        }
+    
+    .bookDisplay {
+        width: 300px;
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+        text-align: center;
+        background-color: $main-color;
+        margin: 30px;
+    }}
