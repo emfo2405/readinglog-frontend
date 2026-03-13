@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
+import './LoginPage.scss'
 
 const LoginPage = () => {
   //States definieras för sidan  
@@ -47,7 +47,7 @@ const handleSubmit = async (event: any) => {
   return (
     <>
     <h1>Logga in med dina uppgifter</h1>
-
+<div className="formDiv">
   {/*Formulär som kör funktionen handleSubmit vid inskickning */}
     <form onSubmit={handleSubmit}>
       {/*Om error-meddelanden finns visas de här */}
@@ -68,6 +68,7 @@ const handleSubmit = async (event: any) => {
           <p>Laddar...</p>
         )}
     </form>
+</div>
     </>
   )
 }

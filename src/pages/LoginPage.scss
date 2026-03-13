@@ -1,0 +1,46 @@
+$menu-color: rgb(171, 193, 176);
+$main-color: #f8f0e8;
+$pink-color: #bd8787;
+$heading-color: #b97b7b;
+$grey-text: rgb(71, 69, 69);
+$poppins: "Poppins", sans-serif;
+$calistoga: "Calistoga", serif;
+
+
+
+.formDiv {
+    display: flex;
+    justify-content: center;
+
+    form {
+    font-family: $poppins;
+}
+
+    input {
+        width: 300px;
+        padding: 8px;
+        border-radius: 20px;
+        border: none;
+        font-family: $poppins;
+        margin-bottom: 20px;
+        margin-top: 5px;
+        border: 2px solid $pink-color;
+    }
+
+    input[type=submit] {
+        width: 100px;
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 30px;
+        background-color: $main-color;
+        color: $grey-text;
+        font-size: 93%;
+
+        &:hover {
+            background-color: $pink-color;
+            color: $main-color;
+            cursor: pointer;
+        }
+    }
+
+}
