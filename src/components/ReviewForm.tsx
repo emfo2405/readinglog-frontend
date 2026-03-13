@@ -11,11 +11,11 @@ interface ReviewFormProps {
 function reviewForm ({newReview, setNewReview, handleReviewSubmit, reviewExists}: ReviewFormProps) {
     return (
     <form onSubmit={handleReviewSubmit}>
-    <label htmlFor="review">Betyg:</label>
-    <input type="number" id="review" name="review" value={newReview.review} onChange={(e) => setNewReview({...newReview, review: Number(e.target.value) })}></input>
+    <label htmlFor="review">Betyg:</label><br/>
+    <input type="number" id="review" name="review" value={newReview.review} onChange={(e) => setNewReview({...newReview, review: Number(e.target.value) })}></input><br/>
 
-    <label htmlFor="content">Kommentar:</label>
-    <input type="text" id="content" name="content" value={newReview.content} onChange={(e) => setNewReview({...newReview, content: e.target.value })}></input>    
+    <label htmlFor="content">Kommentar:</label><br/>
+    <textarea id="content" name="content" value={newReview.content} onChange={(e) => setNewReview({...newReview, content: e.target.value })}></textarea><br/> 
 
     <input type="submit" value={reviewExists ? "Uppdatera" : "Lägg till"}></input>   
 

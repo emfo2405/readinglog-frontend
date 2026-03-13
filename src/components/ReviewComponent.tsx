@@ -11,9 +11,9 @@ type ReviewProps = {
 function ReviewComponent({id, review, content, username, createdAt}: ReviewProps) {
     return (
         <div className="reviewDisplay" key={id}> 
-        <h2>{review} - {content}</h2>
-        <p>{content}</p>
-        <p>{username} - {createdAt}</p>
+        <h3>{review} <span className="material-symbols-outlined">star</span></h3>
+        <p className="reviewComment">{content}</p>
+        <p className="reviewInfo">{username} - {createdAt.slice(0,10)}</p>
 </div>
     );
 }

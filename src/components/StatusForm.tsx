@@ -17,12 +17,12 @@ interface StatusFormProps {
 function StatusForm ({newStatus, setNewStatus, handleStatusSubmit, handleStatusDelete, statusExists, inputError}: StatusFormProps) {
 return (
 <form onSubmit={handleStatusSubmit}>
-            <label htmlFor="status">Välj en lässtatus</label>
+            <label htmlFor="status">Välj en lässtatus</label><br/>
             <select id="status" name="status" value={newStatus.status} onChange={(e) => setNewStatus({...newStatus, status: e.target.value})}>
                 <option value="TOREAD">Vill läsa</option>
                 <option value="READING">Läser</option>
                 <option value="READ">Läst</option>
-            </select>
+            </select> <br/>
 
         {inputError.status && (
             <p>{inputError.status}</p>
@@ -41,12 +41,13 @@ return (
         <label htmlFor='finishedAt'>Avslutades:</label><br/>
         <input type='date' id='finishedAt' name='finishedAt' value={newStatus.finished_at ? newStatus.finished_at.toISOString().split("T")[0]: ""} onChange={(e) => setNewStatus({...newStatus, finished_at: new Date(e.target.value) })}></input><br/>
 
-        <input type="submit" value={statusExists ? "Uppdatera" : "Lägg till"}></input>
+        <div className="statusFormButtons">
+        <input  type="submit" value={statusExists ? "Uppdatera" : "Lägg till"}></input>
         
         {statusExists &&(
           <button type="button" onClick={handleStatusDelete}>Ta bort</button>  
         )}
-        
+        </div>
 </form>    
 );
 
