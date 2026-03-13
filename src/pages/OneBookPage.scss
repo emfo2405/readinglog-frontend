@@ -152,6 +152,11 @@ $calistoga: "Calistoga", serif;
     flex-direction: column;
     align-items: center;
 
+    .averageRating {
+        font-family: $poppins;
+        font-weight: 400;
+    }
+
     h2 {
         color: $heading-color;
         font-family: $calistoga;

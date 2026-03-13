@@ -94,6 +94,7 @@ const loadBooks = async (id:string) => {
 {reviews && (
     <div className="reviewListDiv">
       <h2>Alla recensioner</h2>
+      {average && <h3 className="averageRating">Medelbetyg från våra användare: {average} <span className="material-symbols-outlined">star</span></h3>}
       
         {reviews.map((review) => (
             <>

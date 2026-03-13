@@ -21,7 +21,7 @@ function BookComponent({id, title, authors, image, pageCount, printType, categor
         {pageCount && <p>Antal sidor: {pageCount}</p>}
         {printType && <p>Format: {printType}</p>}
         {category && <p>Kategori: {category}</p>}
-        {rating && <p>Betyg: {rating} <span className="material-symbols-outlined">star</span></p>}
+        {rating && <p>Google-betyg: {rating} <span className="material-symbols-outlined">star</span></p>}
 
         {showButton && (
         <Link to={`/books/${id}`} className="showPost">Visa boken</Link>    
