@@ -79,11 +79,15 @@ setLoading(true)
 if(reviewExists) {
     await updateReviewStatus(reviewExists.id, newReviewData);
     const updatedReviews = await getReview();
-    setReviews(updatedReviews.filter(review => review.google_book_id === id));
+    const chosenReviews = updatedReviews.filter(review => review.google_book_id === id);
+    setReviews(chosenReviews);
+    setAverage(reviewNumbers(chosenReviews.map(r => r.review)));
     console.log("Recension uppdaterad");
 } else {
 const postedReview = await postReview(newReviewData);
-setReviews([...reviews, postedReview]);
+const updatedReviews = [...reviews, postedReview];
+setReviews(updatedReviews);
+setAverage(reviewNumbers(updatedReviews.map(r => r.review)));
 setReviewExists(postedReview);
 setNewReview({
     review: postedReview.review,
@@ -91,6 +95,8 @@ setNewReview({
 });
 console.log("Recension skickad")
 }
+
+setLoading(false);
 
 }catch(error) {
 console.error(error)
