@@ -110,7 +110,10 @@ console.error(error)
         setReviewExists(null);
         setNewReview({review: 0, content: ""});
         const updatedReviews = await getReview();
-    setReviews(updatedReviews.filter(review => review.google_book_id === id));
+        const deletedReview = updatedReviews.filter(review => review.google_book_id === id);
+        setReviews(deletedReview);
+        setAverage(reviewNumbers(deletedReview.map(r => r.review)))
+
 
     }catch(error) {
         console.error("Lässtatusen kunde inte tas bort")
