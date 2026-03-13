@@ -29,20 +29,24 @@ function OneBookPage() {
 const loadBooks = async (id:string) => {
   try {
       setLoading(true);
-
+      //Boken hämtas med id som skickades med från föregående sida
       const books = await getBookById(id);
 
+      //Boken sätts till den som hämtades in med id
       setBook(books);
+      //Error-meddelande sätts till null
       setError(null);
 
+    //Om något går fel visas ett felmeddelande
   } catch (error) {
     setError("Något gick fel när boken skulle läsas in...")
+    //När allt är klart sätts loading till false
   } finally {
     setLoading(false);
   }
 }
 
-  //Om bok-id finns laddas den boken in
+  //Om bok-id finns laddas den boken in med loadBooks och id som argument
   useEffect(() => {
     if (id) {
           loadBooks(id);  
@@ -50,29 +54,34 @@ const loadBooks = async (id:string) => {
 }, [id]);
 
 
+//Det som returneras för sidan
   return (
     <>
     <h1>En bok</h1>
-
+    {/*Laddningsmeddelande eller error-meddelande visas */}
     {loading && <p className="loading">Läser in böcker...</p>}
     {error && <p className="error">{error}</p>}
+    {/*Bok läses in som BookComponent med inskickade argument från den inlästa boken */}
     {book && (<>
         <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} pageCount={book.volumeInfo.pageCount} printType={book.volumeInfo.printType} category={book.volumeInfo.mainCategory} rating={book.volumeInfo.averageRating} showButton = {false}/>
         </>
     )}
 
+{/* Om en användare är inloggad visas ett formulär för lässtatus och funktioner och hooks skickas med in i komponenten som läses in från readingStatus.ts*/}
     {user && (
         <div>
             <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} />
         </div>
     )}
 
+{/*Om reviews finns visas de här enligt ReviewComponent och data skickas med från review*/}
 {reviews && (
     <div>
         {reviews.map((review) => (
             <>
             <ReviewComponent key={review.id} id={review.id} review={review.review} content={review.content} createdAt={review.created_at} username={review.user.username} />
-                        {reviewExists &&(
+            {/*Om reviews finns och den inloggade användaren är den som lämnade en specifik review, kan den radera sin egen review */}
+                        {reviewExists && review.user.id == Number(user?.id) &&(
           <button type="button" onClick={handleReviewDelete}>Ta bort</button>  
         )} 
             </>
@@ -80,7 +89,7 @@ const loadBooks = async (id:string) => {
     </div>
 )}
 
-
+{/*Om en användare är inloggad kan den lämna en review via formuläret där funktioner och hooks skickas med från review.ts */}
 {user && (<div>
 <ReviewForm newReview={newReview} setNewReview={setNewReview} handleReviewSubmit={handleReviewSubmit} reviewExists={reviewExists} />
 </div>

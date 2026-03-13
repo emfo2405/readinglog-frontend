@@ -45,6 +45,7 @@ $chewy: "Chewy", system-ui;
 
 #loginPlacement {
     margin-left: auto;
+    display: flex;
 }
 
 .logout {
@@ -53,4 +54,12 @@ $chewy: "Chewy", system-ui;
     border-radius: 17px;
     border: none;
     margin-top: -10px;
+    font-family: $poppins;
+        border: 2px solid $pink-color;
+    cursor: pointer;
+
+    &:hover {
+        background-color: lighten($pink-color, 10%);
+        border: 2px solid $pink-color;
+    }
 }

@@ -65,7 +65,7 @@ const handleSubmit = async (event: any) => {
 
         {/*När laddning sätts till true visas laddar... meddelandet */}
         {loading && (
-          <p>Laddar...</p>
+          <p className="loadingMessage">Laddar...</p>
         )}
     </form>
 </div>

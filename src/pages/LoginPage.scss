@@ -25,6 +25,8 @@ $calistoga: "Calistoga", serif;
         margin-bottom: 20px;
         margin-top: 5px;
         border: 2px solid $pink-color;
+        text-align: center;
+        font-size: 95%;
     }
 
     input[type=submit] {
@@ -35,6 +37,7 @@ $calistoga: "Calistoga", serif;
         background-color: $main-color;
         color: $grey-text;
         font-size: 93%;
+        text-align: center;
 
         &:hover {
             background-color: $pink-color;
@@ -43,4 +46,8 @@ $calistoga: "Calistoga", serif;
         }
     }
 
+}
+
+.loadingMessage {
+    text-align: center;
 }
