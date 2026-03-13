@@ -10,10 +10,9 @@ type BookProps = {
     category?: string;
     rating?: number;
     showButton?: boolean;
-    readingOptions?: boolean;
 };
 
-function BookComponent({id, title, authors, image, pageCount, printType, category, rating, showButton = true, readingOptions = true}: BookProps) {
+function BookComponent({id, title, authors, image, pageCount, printType, category, rating, showButton = true}: BookProps) {
     return (
         <div className="bookDisplay" key={id}>
         {image && <img src={image}></img>}  
@@ -23,10 +22,6 @@ function BookComponent({id, title, authors, image, pageCount, printType, categor
         {printType && <p>Typ av bok: {printType}</p>}
         {category && <p>Kategori: {category}</p>}
         {rating && <p>Betyg: {rating}</p>}
-
-        {readingOptions && (
-            <p>vill läsa</p>
-        )}
 
         {showButton && (
         <Link to={`/books/${id}`} className="showPost">Visa boken</Link>    
