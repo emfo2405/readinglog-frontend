@@ -7,6 +7,16 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
   const [newReview, setNewReview] = useState({review: 0, content: ""});
   const [reviews, setReviews] = useState<ReviewData[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
+  const [average, setAverage] = useState<number | null>(null)
+
+   //Beräkna medelvärde för betyg
+    function reviewNumbers (ratings: number[]): number {
+        let sum = 0;
+        ratings.forEach(rating => {
+            sum += rating
+        });
+        return sum/ratings.length;
+    }  
 
 //Läs in recensioner för den specifika boken
 useEffect(() => {
@@ -23,6 +33,8 @@ useEffect(() => {
 
     if(findReviews) {
         setReviews(findReviews);
+        const averageRating = reviewNumbers(findReviews.map(r => r.review));
+        setAverage(averageRating);
     }
 
     //Kontrollera om en recension redan finns för användaren och boken
@@ -99,6 +111,6 @@ console.error(error)
     }
   };
 
-return {reviewExists, newReview, setNewReview, loading, handleReviewDelete, handleReviewSubmit, reviews}
+return {reviewExists, newReview, setNewReview, loading, handleReviewDelete, handleReviewSubmit, reviews, average}
 
 }
