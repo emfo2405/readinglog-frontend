@@ -187,4 +187,20 @@ export const deleteReview = async (id:number) => {
     }
 }
 
+//Funktion för att registrera en ny användare
+   export const registerUser = async () => {
+    const resp = await fetch(`https://readinglog-65ok.onrender.com/api/register/`,
+         {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+         } 
+    )
+    if(!resp.ok) {
+      throw new Error("Något gick fel med att registrera användaren");
+    }
+}
+
+
 
