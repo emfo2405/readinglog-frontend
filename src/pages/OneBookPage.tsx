@@ -25,7 +25,7 @@ function OneBookPage() {
 
   //Importera logik från hooks 
   const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete} = useReadingStatus(id, user);
-  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average} = useReviewHooks(id, user);
+  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError} = useReviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
 const loadBooks = async (id:string) => {
@@ -85,7 +85,7 @@ const loadBooks = async (id:string) => {
 {user && (<div className="reviewFormDiv">
   {user && reviewExists && <h2>Uppdatera din recension</h2>}
   {user && !reviewExists && <h2>Skapa en recension</h2>}
-<ReviewForm newReview={newReview} setNewReview={setNewReview} handleReviewSubmit={handleReviewSubmit} reviewExists={reviewExists} />
+<ReviewForm newReview={newReview} setNewReview={setNewReview} handleReviewSubmit={handleReviewSubmit} reviewExists={reviewExists} inputReviewError={inputReviewError}/>
 </div>
 
 )}

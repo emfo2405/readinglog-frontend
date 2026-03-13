@@ -42,6 +42,11 @@ export interface ErrorData {
     finished_at?: string;
 }
 
+export interface ReviewErrorData {
+    review?: string;
+    comment?: string;
+}
+
 export interface ReviewData {
         id: number;
     user: {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { newReviewData, ReviewData } from "../types/book.types";
+import type { newReviewData, ReviewData, ReviewErrorData } from "../types/book.types";
 import { postReview, getReview, updateReviewStatus, deleteReview } from "../apiReq/ReadingLogApi";
 
 export const useReviewHooks = (id: string | undefined, user: any) => {
@@ -8,6 +8,7 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
   const [reviews, setReviews] = useState<ReviewData[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [average, setAverage] = useState<number | string>("-")
+  const [inputReviewError, setInputReviewError] = useState<ReviewErrorData>({});
 
    //Beräkna medelvärde för betyg
     function reviewNumbers (ratings: number[]): number | string {
@@ -20,6 +21,16 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
         });
         return sum/ratings.length;
     }  
+
+//Validera input i reviewForm
+const validateInput = ((data: newReviewData) => {
+    const validationErrors: ReviewErrorData = {};
+
+    if(data.review < 0 || data.review > 10 ) {
+        validationErrors.review = "Betyget måste vara mellan 0 och 10"
+    }
+    return validationErrors;
+});
 
 //Läs in recensioner för den specifika boken
 useEffect(() => {
@@ -76,6 +87,15 @@ const newReviewData: newReviewData = {
     content: newReview.content
 }
 
+const validationErrors = validateInput(newReviewData);
+
+        if(Object.keys(validationErrors).length > 0){
+            setInputReviewError(validationErrors);
+            return;
+        } else {
+            setInputReviewError({});
+        }
+
 try {
 setLoading(true)
 
@@ -123,6 +143,6 @@ console.error(error)
     }
   };
 
-return {reviewExists, newReview, setNewReview, loading, handleReviewDelete, handleReviewSubmit, reviews, average}
+return {reviewExists, newReview, setNewReview, loading, inputReviewError, handleReviewDelete, handleReviewSubmit, reviews, average}
 
 }

@@ -52,7 +52,9 @@ const submitForm = async(event:any) => {
 
 return (
 <>
-<h2>Registrera dig här!</h2>
+
+<h1 className="registerHeading">Registrera dig här!</h1>
+<div className="formDiv">
        <form className='adminForm' onSubmit={submitForm}>
 
         <label htmlFor='username'>Användarnamn:</label><br/>
@@ -81,6 +83,7 @@ return (
         
         <input className='adminButton' type='submit' value="Lägg till"></input>
     </form> 
+   </div> 
 </>   
 )
 
