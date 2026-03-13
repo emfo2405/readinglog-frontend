@@ -20,3 +20,16 @@ export interface AuthContextType {
     login: (Credentials: LoginCredentials) => Promise<void>;
     logout: () => void;
 }
+
+export interface setUser {
+    email: string,
+    username: string,
+    password: string,
+    password2: string
+}
+
+export interface errorUser {
+    email?: string,
+    username?: string,
+    password?: string
+}
