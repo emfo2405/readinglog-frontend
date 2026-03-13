@@ -1,4 +1,5 @@
 import type { ReadingChoices, newReadingChoice, ReviewData, newReviewData } from "../types/book.types";
+import type { setUser } from "../types/auth.types";
 
 //Funktion för posta en reading status
 export const postChoices = async (newReadingChoice: newReadingChoice) => {
@@ -188,7 +189,7 @@ export const deleteReview = async (id:number) => {
 }
 
 //Funktion för att registrera en ny användare
-   export const registerUser = async () => {
+   export const registerUser = async (setUser: setUser) => {
     const resp = await fetch(`https://readinglog-65ok.onrender.com/api/register/`,
          {
         method: "POST",
