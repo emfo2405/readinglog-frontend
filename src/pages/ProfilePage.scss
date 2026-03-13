@@ -41,6 +41,8 @@ $calistoga: "Calistoga", serif;
                 color: $main-color;
              }
         }
+
+        
     }
 }
 
@@ -62,4 +64,63 @@ $calistoga: "Calistoga", serif;
     p, a {
         font-family: $poppins;
     }
+}
+
+.readBooks {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    padding: 20px;
+    margin: 20px;
+
+    .oneReadBook {
+        width: 200px;
+        display: block;
+        margin: 0 auto;
+        border: 2px solid $pink-color;
+    }
+
+    h2 {
+        font-family: $poppins;
+        color: $grey-text;
+        text-align: center;
+        font-size: 110%;
+    }
+
+    h3 {
+        font-size: 100%;
+        text-align: center;
+    }
+
+    img {
+        width: 70px;
+        display: block;
+        margin: 0 auto;
+        padding-top: 20px;
+    }
+
+            a {
+            font-family: $poppins;
+            text-decoration: none;
+            padding: 5px;
+            border: 2px solid $pink-color;
+             border-radius: 20px;
+             color: $grey-text;
+             width: 50%;
+             display: block;
+             margin: 0 auto;
+             margin-top: 30px;
+             margin-bottom: 30px;
+             text-align: center;
+
+             &:hover {
+                background-color: $pink-color;
+                color: $main-color;
+             }
+        }
+}
+
+.loading {
+    text-align: center;
+    font-family: $poppins;
+    font-weight: 400;
 }

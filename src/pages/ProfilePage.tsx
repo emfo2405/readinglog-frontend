@@ -95,10 +95,32 @@ useEffect(() => {
 
 
 
+
   return (
     <div className="profile">
       <h1>Hej och välkommen {user?.username}</h1>
+            {loading && <p className="loading">läser in information...</p>}
+{/*Visar böcker som användaren läser just nu */}
+      <h2>Just nu läser du</h2>
+          <div className="profileBooks">
+    {readingBook.map((book) => (
+      <>
+      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
+      </>
+    ))}
+    </div>
 
+{/*Visar böcker som användaren har läst och antal böcker */}
+      <h2>Du har läst {readBook.length} böcker</h2>
+      <div className="readBooks">
+      {readBook.map((book) => (
+      <div className="oneReadBook">
+      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
+      </div>
+    ))}
+    </div>          
+
+{/*Visar böcker som användaren vill läsa */}
       <h2>Här är böckerna du vill läsa</h2>
       <div className="profileBooks">
     {toReadBook.map((book) => (
@@ -108,24 +130,10 @@ useEffect(() => {
     ))}
     </div>
 
-      <h2>Här är böckerna du har läst</h2>
-      <div className="profileBooks">
-      {readBook.map((book) => (
-      <>
-      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
-      </>
-    ))}
-    </div>
 
 
-      <h2>Här är böckerna du läser</h2>
-          <div className="profileBooks">
-    {readingBook.map((book) => (
-      <>
-      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
-      </>
-    ))}
-    </div>
+
+
     </div>
   )
 }
