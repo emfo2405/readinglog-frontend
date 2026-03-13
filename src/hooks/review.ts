@@ -7,10 +7,13 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
   const [newReview, setNewReview] = useState({review: 0, content: ""});
   const [reviews, setReviews] = useState<ReviewData[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-  const [average, setAverage] = useState<number | null>(null)
+  const [average, setAverage] = useState<number | string>("-")
 
    //Beräkna medelvärde för betyg
-    function reviewNumbers (ratings: number[]): number {
+    function reviewNumbers (ratings: number[]): number | string {
+        if(ratings.length === 0) {
+            return "-";
+        }
         let sum = 0;
         ratings.forEach(rating => {
             sum += rating
