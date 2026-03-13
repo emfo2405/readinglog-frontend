@@ -196,6 +196,7 @@ export const deleteReview = async (id:number) => {
         headers: {
             "Content-Type": "application/json"
         },
+        body: JSON.stringify(setUser)
          } 
     )
     if(!resp.ok) {
