@@ -8,6 +8,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import OneBookPage from "./pages/OneBookPage";
 import RegisterPage from "./pages/Register";
 
+//Routing för sidan där path och returnerade element definieras
+//Profile är en skyddad sida och autentisering krävs
 const router = createBrowserRouter([
     {
         path: "/",

@@ -1,3 +1,4 @@
+//Struktur för en bok
 export interface Book {
     id: string
     volumeInfo: {
@@ -13,6 +14,7 @@ export interface Book {
     }
 }
 
+//Struktur för en lässtatus
 export interface ReadingChoices {
     id: number;
     user: {
@@ -27,6 +29,7 @@ export interface ReadingChoices {
     finished_at?: string; 
 }
 
+//Struktur för att skapa en lässtatus
 export interface newReadingChoice {
     google_book_id: string;
     status: string;
@@ -35,6 +38,7 @@ export interface newReadingChoice {
     finished_at?: string; 
 }
 
+//Struktur för felmeddelanden för status
 export interface ErrorData {
     status?: string;
     pages_read?: string;
@@ -42,11 +46,13 @@ export interface ErrorData {
     finished_at?: string;
 }
 
+//Struktur för felmeddelanden för recensioner
 export interface ReviewErrorData {
     review?: string;
     comment?: string;
 }
 
+//Struktur för recensioner
 export interface ReviewData {
         id: number;
     user: {
@@ -60,6 +66,7 @@ export interface ReviewData {
     created_at: string;
 }
 
+//Struktur för att skapa en ny recension
 export interface newReviewData {
     google_book_id: string;
     content?: string;
