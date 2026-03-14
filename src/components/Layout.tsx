@@ -1,6 +1,7 @@
 import Header from "./Header"
 import { Outlet } from "react-router-dom"
 
+//Layout för sidan
 const Layout = () => {
   return (
     <div>

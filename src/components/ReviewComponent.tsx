@@ -1,5 +1,5 @@
 
-
+//Props som ska definiera en reviewComponent
 type ReviewProps = {
     id: number;
     review: number;
@@ -8,6 +8,7 @@ type ReviewProps = {
     createdAt: string;
 };
 
+//En recension ska struktureras enligt nedan och argumenten ska skickas enligt ReviewProps
 function ReviewComponent({id, review, content, username, createdAt}: ReviewProps) {
     return (
         <div className="reviewDisplay" key={id}> 

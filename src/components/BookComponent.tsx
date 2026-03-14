@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+//Props för en bok-komponent
 type BookProps = {
     id: string;
     title: string;
@@ -12,6 +12,7 @@ type BookProps = {
     showButton?: boolean;
 };
 
+//En bok-komponent ska få in argument från BookProps och struktureras med div och element nedan
 function BookComponent({id, title, authors, image, pageCount, printType, category, rating, showButton = true}: BookProps) {
     return (
         <div className="bookDisplay" key={id}>
