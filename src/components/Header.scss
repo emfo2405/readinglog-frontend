@@ -1,8 +1,10 @@
 $menu-color: rgb(171, 193, 176);
 $main-color: #f8f0e8;
 $pink-color: #bd8787;
+$heading-color: #b97b7b;
+$grey-text: rgb(71, 69, 69);
 $poppins: "Poppins", sans-serif;
-$chewy: "Chewy", system-ui;
+$calistoga: "Calistoga", serif;
 
 
 #menu {
@@ -11,14 +13,21 @@ $chewy: "Chewy", system-ui;
 
     img {
         height: auto;
-        width: 60px;
+        width: 80px;
         margin-right: 25px;
+        margin-top: -10px;
+    }
+
+    .menuWidth {
+        list-style-type: none;
+        display: flex;
+        margin: 0 auto;
     }
 
     ul {
-        list-style-type: none;
-        display: flex;
-        border-bottom: 2px solid $pink-color;
+        border-bottom: 2px solid $pink-color; 
+        display: block;
+        margin: 0 auto;
     }
 
     li {
@@ -41,6 +50,19 @@ $chewy: "Chewy", system-ui;
             border: 2px solid $pink-color;
             border-radius: 17px;
     }
+
+        .logoLink {
+        border: none;
+
+        &:active {
+            border: none;
+        }
+    }
+}
+
+
+#menuMobile {
+    display: none;
 }
 
 #loginPlacement {
@@ -62,4 +84,80 @@ $chewy: "Chewy", system-ui;
         background-color: lighten($pink-color, 10%);
         border: 2px solid $pink-color;
     }
+}
+
+@media (min-width: 1200px) {
+    .menuWidth {
+        width: 1000px;
+    }
+}
+
+@media (max-width: 900px) {
+    .pageTitel {
+        font-family: $poppins;
+        font-weight: 400;
+        font-size: 150%;
+        margin-left: 10px;
+    }
+
+
+
+    #menuMobile {
+        display: block;
+        text-align: center;
+
+        ul {
+        width: 100%;
+        border-bottom: 2px solid $pink-color; 
+        display: block;
+        margin: 0 auto;
+        list-style-type: none;
+        padding-bottom: 20px;
+    }
+
+    li {
+        padding: 5px;
+    }
+
+    li a{
+        text-decoration: none;
+        color: black;
+        padding: 10px;
+        border: 2px solid $main-color;
+        font-family: $poppins;
+    }
+
+    .active {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        color: darken($heading-color, 10%);
+    }
+    }
+
+    #menu {
+        display: none;
+    }
+    
+    .headerLogo {
+        display: flex;
+        justify-content: center;
+
+    img {
+        width: 70px;
+    }
+    }
+
+    .menuSymbolsDiv {
+    margin-left: auto;
+    display: flex;
+    padding: 10px;
+    
+    .material-symbols-outlined {
+        font-size: 190%;
+        margin-right: 10px;
+        margin-top: 14px;
+    }
+    }
+
+
 }
