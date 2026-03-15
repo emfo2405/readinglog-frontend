@@ -30,6 +30,7 @@ useEffect(() => {
 
     //Om en användare är inloggad körs funktionen getReadingStatus
     try {
+      setLoading(true);
       const getUsersBookStatuses = await getReadingStatus();
       //Filtrera böcker på användare och specifik lässtatus
       //Hittar status som en användare har markerat med vill läsa
@@ -44,57 +45,34 @@ useEffect(() => {
     const findReading = getUsersBookStatuses.filter(
         (status) => status.user.id === Number(user.id) && status.status === "READING"
       );
-//Status markerade med vill läsa, läst eller läser sätts till ToRead, Read eller Reading
-      setToRead(findToRead);
-      setRead(findRead);
-      setReading(findReading);
-//Om något går fel visas ett felmeddelande
-    } catch(error) {
-      console.error("Kunde inte läsa in böcker.")
-    }
-  }
-//Funktionen körs med argumentet user
-  getUsersBooks();
-}, [user]);
-
-//Laddar in böcker
-useEffect(() => {
-  const loadBooks = async() => {
-      try {
-    setLoading(true);
 
     //Varje kategori av lässtatus hämtar in böcker från google books api med användarens lässtatus baserat på bokens id
     const [toReadBook, readBook, readingBook] = await Promise.all([
     //Hämtar böcker baserat på google books id från lässtatus som gås igenom med map-funktion så att alla böcker kan läsas in
-      Promise.all(toRead.map((item) => getBookById(item.google_book_id))),
-      Promise.all(read.map((item) => getBookById(item.google_book_id))),
-      Promise.all(reading.map((item) => getBookById(item.google_book_id)))
+      Promise.all(findToRead.map((item) => getBookById(item.google_book_id))),
+      Promise.all(findRead.map((item) => getBookById(item.google_book_id))),
+      Promise.all(findReading.map((item) => getBookById(item.google_book_id)))
     ]);
 
-    //Böckerna sätts till de böcker med goole_books_id som hämtades in från lässtatus
+//Status markerade med vill läsa, läst eller läser sätts till ToRead, Read eller Reading
+      setToRead(findToRead);
+      setRead(findRead);
+      setReading(findReading);    
+
+      //Böckerna sätts till de böcker med goole_books_id som hämtades in från lässtatus
     setToReadBook(toReadBook);
     setReadBook(readBook);
     setReadingBook(readingBook);
-
 //Om något går fel visas ett felmeddelande
-  } catch(error) {
-    setError("Något gick fel när böckerna skulle läsas in");
-
-    //Om allt går rätt sätts loading till false
-  } finally {
+    } catch(error) {
+      console.error("Kunde inte läsa in böcker.")
+    } finally {
     setLoading(false);
   }
   }
-
-  //Om det finns böcker att hämta ska den göra det
-  if(toRead.length > 0 || read.length > 0 || reading.length > 0) {
-    loadBooks();
-  }
-
-}, [toRead, read, reading]);
-
-
-
+//Funktionen körs med argumentet user
+  getUsersBooks();
+}, [user]);
 
   return (
     <div className="profile">
