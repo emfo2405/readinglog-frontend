@@ -46,6 +46,13 @@ h1 {
     }
 }
 
+.ourBooksRespeDesign {
+    background-color: $pink-color;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
     .ourBooks {
         background-color: $pink-color;
         display: grid;
@@ -112,4 +119,31 @@ h1 {
         text-align: center;
         background-color: $main-color;
         margin: 30px;
+        border-radius: 20px;
     }}
+
+//Skärmanpassningar för stora skärmar
+@media (min-width: 1300px) {
+
+    .ourBooks {
+        grid-template-columns: repeat(3, 1fr);
+
+        .bookDisplay {
+            width: 350px;
+        }
+    }
+
+}
+
+
+//Skärmanpassningar för små skärmar
+@media (max-width: 900px) {
+.ourBooks {
+    grid-template-columns: repeat(1, 1fr);
+
+    .bookDisplay {
+        width: 350px;
+    }
+}
+
+}

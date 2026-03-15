@@ -68,6 +68,7 @@ const loadBooks = async (query: string, results: number) => {
 
     {loading && <p className="loading">Läser in böcker...</p>}
     {error && <p className="error">{error}</p>}
+    <div className="ourBooksRespeDesign">
     <div className="ourBooks">
     {/*Böcker visas på sidan enligt BookComponent och data skickas in i den från de inladdade böckerna */}
     {book.map((book) => (<>
@@ -75,6 +76,7 @@ const loadBooks = async (query: string, results: number) => {
         
         </>
     ))}
+    </div>
     </div>
     </>
   )
