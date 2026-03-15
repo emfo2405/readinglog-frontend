@@ -63,6 +63,7 @@ $calistoga: "Calistoga", serif;
         font-family: $calistoga;
         font-weight: 400;
         color: darken($grey-text, 20%);
+        text-align: center;
     }
 
     label {
@@ -80,6 +81,8 @@ $calistoga: "Calistoga", serif;
     }
 
     .statusFormButtons {
+        display: block;
+        margin: 0 auto;
         
         input[type=submit], button {
             padding: 5px;
@@ -231,4 +234,37 @@ $calistoga: "Calistoga", serif;
     margin-top: 0px;
     color: darken($heading-color, 40%);
     font-family: $poppins;
+}
+
+@media (max-width: 800px) {
+    .oneBookDiv {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .readingStatusDiv {
+        input, select {
+            width: 300px;
+        }
+    }
+}
+
+@media (min-width: 1100px) {
+    .bookDisplay {
+        width: 300px;
+    }
+
+    .readingStatusDiv {
+        input, select {
+            width: 300px;
+        }
+    }
+
+    .reviewFormDiv {
+        input, textarea {
+            width: 400px;
+        }
+    }
+
 }
