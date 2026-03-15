@@ -12,8 +12,9 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
   //Sätter states för medelvärde av betyg
   const [average, setAverage] = useState<number | string>("-");
 
-  //Skapar states för laddning och felmeddelanden
+  //Skapar states för laddning, konfirmation och felmeddelanden
   const [loading, setLoading] = useState<boolean>(false);
+  const [reviewConfirmation, setReviewConfirmation] = useState<boolean>(false);
   const [inputReviewError, setInputReviewError] = useState<ReviewErrorData>({});
 
    //Beräkna medelvärde för betyg
@@ -134,6 +135,7 @@ if(reviewExists) {
     setAverage(reviewNumbers(chosenReviews.map(r => r.review)));
     //Felmeddelanden sätts till noll
     setInputReviewError({});
+    setReviewConfirmation(true);
 
 //Om ingen recension redan finns ska en ny skapas
 } else {
@@ -155,6 +157,7 @@ setNewReview({
 //Felmeddelanden sätts till tomt
 setInputReviewError({});
 }
+setReviewConfirmation(true);
 
 setLoading(false);
 //Om något går fel visas ett felmeddelande
@@ -187,6 +190,6 @@ console.error(error)
   };
 
   //States och funktioner skickas returneras
-return {reviewExists, newReview, setNewReview, loading, inputReviewError, handleReviewDelete, handleReviewSubmit, reviews, average}
+return {reviewExists, newReview, setNewReview, loading, inputReviewError, handleReviewDelete, handleReviewSubmit, reviews, average, reviewConfirmation}
 
 }

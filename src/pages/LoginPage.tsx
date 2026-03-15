@@ -47,13 +47,15 @@ const handleSubmit = async (event: any) => {
   return (
     <>
     <h1>Logga in med dina uppgifter</h1>
+          {error && (
+            <p className="error">{error}</p>
+        )}    
 <div className="formDiv">
   {/*Formulär som kör funktionen handleSubmit vid inskickning */}
+
     <form onSubmit={handleSubmit}>
       {/*Om error-meddelanden finns visas de här */}
-        {error && (
-            <p className="error">{error}</p>
-        )}
+
         {/*Username och password sätts till de värden som användaren skriver in i formuläret */}
         <label htmlFor="username">Användarnamn:</label><br/>
         <input type="text" id="username" required value={username} onChange={(e) => setUsername(e.target.value)}></input><br/>
@@ -65,7 +67,7 @@ const handleSubmit = async (event: any) => {
 
         {/*När laddning sätts till true visas laddar... meddelandet */}
         {loading && (
-          <p className="loadingMessage">Laddar...</p>
+          <p className="loadingMessage">Kontrollerar uppgifter...</p>
         )}
     </form>
 </div>

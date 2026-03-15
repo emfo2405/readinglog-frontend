@@ -24,8 +24,8 @@ function OneBookPage() {
   const [loading, setLoading] = useState<boolean>(false);
 
   //Importera logik från hooks 
-  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete} = useReadingStatus(id, user);
-  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError} = useReviewHooks(id, user);
+  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete, confirmation} = useReadingStatus(id, user, book?.volumeInfo.pageCount);
+  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError, reviewConfirmation} = useReviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
 const loadBooks = async (id:string) => {
@@ -76,7 +76,7 @@ const loadBooks = async (id:string) => {
           
             {user && statusExists && <h2>Uppdatera lässtatus</h2>}
             {user && !statusExists && <h2>Lägg till en lässtatus</h2>}
-            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} />
+            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} loading={loading} confirmation={confirmation} />
         </div>
     )}
 </div>    
@@ -85,7 +85,7 @@ const loadBooks = async (id:string) => {
 {user && (<div className="reviewFormDiv">
   {user && reviewExists && <h2>Uppdatera din recension</h2>}
   {user && !reviewExists && <h2>Skapa en recension</h2>}
-<ReviewForm newReview={newReview} setNewReview={setNewReview} handleReviewSubmit={handleReviewSubmit} reviewExists={reviewExists} inputReviewError={inputReviewError}/>
+<ReviewForm newReview={newReview} setNewReview={setNewReview} handleReviewSubmit={handleReviewSubmit} reviewExists={reviewExists} inputReviewError={inputReviewError} reviewConfirmation={reviewConfirmation}/>
 </div>
 
 )}

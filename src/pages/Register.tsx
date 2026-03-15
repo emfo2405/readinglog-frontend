@@ -6,6 +6,7 @@ const RegisterPage = () => {
 //Skapar states för sidan
 const [userInfo, setUserInfo] = useState<setUser>({username:"", email: "", password:"", password2:""});
 const [userError, setUserError] = useState<errorUser>({});
+const [loading, setLoading] = useState<boolean>(false);
 
 //Funktion för att validera input i formulär
 const validateUserInput = ((data:setUser) => {
@@ -44,9 +45,11 @@ const submitForm = async(event:any) => {
     }
     //Funktionen registerUser körs med userInfo
     try {
+        setLoading(true);
        await registerUser(userInfo);
        //userInfo sätts till default-värden
         setUserInfo({username:"", email: "", password:"", password2:""});
+        setLoading(false);
         //Om backend skickar med felmeddelanden sätts de till userError
     } catch(error:any) {
         setUserError({
@@ -54,6 +57,7 @@ const submitForm = async(event:any) => {
             email: error.email?.[0],
             password: error.password?.[0]
         })
+        setLoading(false);
     }
     
 }
@@ -73,16 +77,16 @@ return (
 
         {/*Felmeddelanden för username skrivs ut */}
         {userError.username && (
-            <p>{userError.username}</p>
+            <p className="errorUsername">{userError.username}</p>
         )}
 
-        <label htmlFor='email'>Användarnamn:</label><br/>
+        <label htmlFor='email'>E-postadress:</label><br/>
         {/*När fältet uppdateras sätts userInfo.email till det nya värdet */}
         <input type='email' id='email' name='email' required value={userInfo.email} onChange={(e) => setUserInfo({...userInfo, email: e.target.value})}></input><br/>
 
         {/*Felmeddelanden för email skrivs ut */}
         {userError.email && (
-            <p>{userError.email}</p>
+            <p className="errorEmail">{userError.email}</p>
         )}
 
         <label htmlFor='password'>Lösenord:</label><br/>
@@ -95,10 +99,14 @@ return (
 
         {/*Felmeddelanden för password skrivs ut */}
         {userError.password && (
-            <p>{userError.password}</p>
+            <p className="errorPassword">{userError.password}</p>
         )}
         
         <input className='adminButton' type='submit' value="Lägg till"></input>
+
+        {loading && (
+          <p className="loadingMessage">Kontrollerar uppgifter...</p>
+        )}
     </form> 
    </div> 
 </>   

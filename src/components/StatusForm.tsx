@@ -12,10 +12,12 @@ interface StatusFormProps {
     handleStatusDelete: () => void;
     statusExists: any;
     inputError: ErrorData;
+    loading: boolean;
+    confirmation: boolean;
 }
 
 //Funktion för hur StatusForm ska struktureras och vilka argument som ska skickas med definierade av StatusFormProps
-function StatusForm ({newStatus, setNewStatus, handleStatusSubmit, handleStatusDelete, statusExists, inputError}: StatusFormProps) {
+function StatusForm ({newStatus, setNewStatus, handleStatusSubmit, handleStatusDelete, statusExists, inputError, loading, confirmation}: StatusFormProps) {
 return (
     //När formuläret skickas in hanteras det av funktionen handleStatusSubmit
 <form onSubmit={handleStatusSubmit}>
@@ -28,14 +30,14 @@ return (
             </select> <br/>
     {/*Felmeddelanden ska visas här*/}
         {inputError.status && (
-            <p>{inputError.status}</p>
+            <p className="errorStatus">{inputError.status}</p>
         )}
  
         <label htmlFor='pagesRead'>Antal sidor lästa:</label><br/>
         <input type='number' id='pagesRead' name='pagesRead' value={newStatus.pages_read} onChange={(e) => setNewStatus({...newStatus, pages_read: Number(e.target.value) })}></input><br/>
     {/*Felmeddelanden ska visas här*/}
         {inputError.pages_read && (
-            <p>{inputError.pages_read}</p>
+            <p className="errorPages">{inputError.pages_read}</p>
         )}
 
         <label htmlFor='startedAt'>Började läsa:</label><br/>
@@ -52,6 +54,10 @@ return (
         {statusExists &&(
           <button type="button" onClick={handleStatusDelete}>Ta bort</button>  
         )}
+
+        {loading && <p className="loading">Kontrollerar uppgifter...</p>}
+        {confirmation && <p className="confirmation">Din status är uppdaterad!</p>}
+
         </div>
 </form>    
 );

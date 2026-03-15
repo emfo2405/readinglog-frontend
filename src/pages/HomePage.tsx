@@ -53,7 +53,7 @@ const loadBooks = async (query: string, results: number) => {
           <img src='/bookpile4.jpg'></img>
           <p>Välkommen till bokcirkeln!<br/>
           På den här sidan kan du hålla kolla på alla böcker du läser,
-          har läst elelr vill läsa. Du kan också lämna betyg på böcker 
+          har läst eller vill läsa. Du kan också lämna betyg på böcker 
           och se vad andra har lämnat för betyg på de böcker du är 
           intresserad av. För att ta del av alla funktioner behöver du skapa 
           ett konto och sedan får du tillgång till både en egen profil 
@@ -63,9 +63,10 @@ const loadBooks = async (query: string, results: number) => {
     {/* Presentation av de böcker som lästes in med getBooks*/}
         <div className='startBook'>
           <h2>Den här veckan är klassisk fiction populärt</h2>
-          <div className='bookList'>
     {loading && <p className="loading">Läser in böcker...</p>}
-    {error && <p className="error">{error}</p>}
+    {error && <p className="error">{error}</p>}          
+          <div className='bookList'>
+
     {/*Böckerna skrivs ut med Bookcomponent och data skickas in i den*/}
     {book.map((book) => (
         <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail}/>

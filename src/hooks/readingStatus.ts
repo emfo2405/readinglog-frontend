@@ -4,14 +4,15 @@ import type { ErrorData, newReadingChoice } from "../types/book.types";
 import { postChoices, getReadingStatus, updateReadingStatus, deleteReadingStatus} from "../apiReq/ReadingLogApi";
 
 //States definieras för filen
-export const useReadingStatus = (id: string | undefined, user: any) => {
+export const useReadingStatus = (id: string | undefined, user: any, pageCount?: number) => {
         const [statusExists, setStatusExists] = useState<any | null>(null);
         const [newStatus, setNewStatus] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
         const [inputError, setInputError] = useState<ErrorData>({});
         const [loading, setLoading] = useState<boolean>(false);
+        const [confirmation, setConfirmation] = useState<boolean>(false);
 
 //Validera input för en lässtatus
-const validateInput = ((data: newReadingChoice, pageCount?: number) => {
+const validateInput = ((data: newReadingChoice) => {
     const validationErrors: ErrorData = {};
 
     //Kontroll av att status är ett av de tre giltiga alternativen
@@ -99,11 +100,16 @@ useEffect(() => {
             //Om en status finns för boken och användaren ska den uppdateras med id från den existerande statusen och data från newReadingChoice
             if(statusExists) {
                 await updateReadingStatus(statusExists.id, newReadingChoice);
+            setLoading(false);
+            setConfirmation(true);
             //Om en status inte finns ska en ny skapas med newReadingChoice och data som sätts till newStatus i formuläret 
             } else {
+            setLoading(true);
             const newStatus = await postChoices(newReadingChoice);
             //Den skapade statusen sätts till statusExists
             setStatusExists(newStatus);   
+            setLoading(false);
+            setConfirmation(true);
             }
 
             //Om något går fel dyker ett felmeddelande upp
@@ -130,5 +136,5 @@ useEffect(() => {
     };
 
     //Funktioner och states som returneras
-return {statusExists, newStatus, setNewStatus, inputError, loading, handleStatusSubmit, handleStatusDelete};
+return {statusExists, newStatus, setNewStatus, inputError, loading, handleStatusSubmit, handleStatusDelete, confirmation};
 }

@@ -53,6 +53,12 @@ $calistoga: "Calistoga", serif;
     justify-content: center;
     margin: 30px;
 
+    form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
     h2 {
         font-family: $calistoga;
         font-weight: 400;
@@ -66,12 +72,11 @@ $calistoga: "Calistoga", serif;
     input, select {
         width: 220px;
         padding: 5px;
-        margin-bottom: 20px;
-        margin-top: 5px;
         background-color: $main-color;
         border: 2px solid $main-color;
         border-radius: 10px;
         font-family: $poppins;
+        margin-top: -10px;
     }
 
     .statusFormButtons {
@@ -205,4 +210,25 @@ $calistoga: "Calistoga", serif;
             background-color: $main-color;
             cursor: pointer;
         }
+}
+
+.errorPages, .errorStatus {
+    text-align: center;
+    font-family: $poppins;
+    width: 100%;
+    max-width: 250px;
+    margin-top: 0px;
+    color: darken($heading-color, 40%);
+}
+
+.confirmation {
+    text-align: center;
+    font-family: $poppins;
+}
+
+.errorReview {
+    text-align: center;
+    margin-top: 0px;
+    color: darken($heading-color, 40%);
+    font-family: $poppins;
 }

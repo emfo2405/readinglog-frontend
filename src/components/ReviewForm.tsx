@@ -10,10 +10,11 @@ interface ReviewFormProps {
     handleReviewSubmit: (event:any) => void;
     reviewExists: any;
     inputReviewError: ReviewErrorData;
+    reviewConfirmation: boolean;
 }
 
 //Funktion för hur reviewForm ska struktureras och vilka argument som ska skickas med definierade av ReviewFormProps
-function reviewForm ({newReview, setNewReview, handleReviewSubmit, reviewExists, inputReviewError}: ReviewFormProps) {
+function reviewForm ({newReview, setNewReview, handleReviewSubmit, reviewExists, inputReviewError, reviewConfirmation}: ReviewFormProps) {
     return (
     //En inskickning av formuläret ska köra funktionen handleReviewSubmit
     <form onSubmit={handleReviewSubmit}>
@@ -23,7 +24,7 @@ function reviewForm ({newReview, setNewReview, handleReviewSubmit, reviewExists,
 
 {/*Felmeddelanden visas här */}
                 {inputReviewError.review && (
-            <p>{inputReviewError.review}</p>
+            <p className="errorReview">{inputReviewError.review}</p>
         )}
 
     <label htmlFor="content">Kommentar:</label><br/>
@@ -32,6 +33,7 @@ function reviewForm ({newReview, setNewReview, handleReviewSubmit, reviewExists,
 {/*Om en recension finns ska uppdatera visas annars är texten lägg till */}
     <input type="submit" value={reviewExists ? "Uppdatera" : "Lägg till"}></input>   
 
+{reviewConfirmation && <p className="confirmation">Din recension är skapad!</p>}
     </form>
     )
 }

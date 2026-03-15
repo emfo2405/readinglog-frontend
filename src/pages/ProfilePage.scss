@@ -10,6 +10,7 @@ $calistoga: "Calistoga", serif;
     background-color: $pink-color;
     display: grid;
     grid-template-columns: repeat(3,1fr);
+            justify-items: center;
 
     .bookDisplay {
         width: 200px;
@@ -19,6 +20,7 @@ $calistoga: "Calistoga", serif;
         margin: 30px;
         border-radius: 20px;
         padding-top: 20px;
+
 
         img {
             width: 100px;
@@ -47,6 +49,7 @@ $calistoga: "Calistoga", serif;
 }
 
 .profile {
+    margin-bottom: 50px;
     h2 {
         font-family: $calistoga;
         font-weight: 400;
@@ -71,6 +74,7 @@ $calistoga: "Calistoga", serif;
     grid-template-columns: repeat(3,1fr);
     padding: 20px;
     margin: 20px;
+    justify-items: center;
 
     .oneReadBook {
         width: 200px;
@@ -119,7 +123,7 @@ $calistoga: "Calistoga", serif;
         }
 }
 
-.loading {
+.loading, .error {
     text-align: center;
     font-family: $poppins;
     font-weight: 400;

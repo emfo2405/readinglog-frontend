@@ -99,7 +99,8 @@ useEffect(() => {
   return (
     <div className="profile">
       <h1>Hej och välkommen {user?.username}</h1>
-            {loading && <p className="loading">läser in information...</p>}
+            {loading && <p className="loading">Läser in din information...</p>}
+            {error && <p className="error">{error}</p>}
 {/*Visar böcker som användaren läser just nu */}
       <h2>Just nu läser du</h2>
           <div className="profileBooks">
