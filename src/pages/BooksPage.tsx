@@ -71,10 +71,10 @@ const loadBooks = async (query: string, results: number) => {
     <div className="ourBooksRespeDesign">
     <div className="ourBooks">
     {/*Böcker visas på sidan enligt BookComponent och data skickas in i den från de inladdade böckerna */}
-    {book.map((book) => (<>
+    {book.map((book) => (
         <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} />
         
-        </>
+    
     ))}
     </div>
     </div>
