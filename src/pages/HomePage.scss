@@ -42,7 +42,7 @@ $calistoga: "Calistoga", serif;
 }
 
 .startBook {
-
+margin-bottom: 100px;
 
     .buttonDiv {
         background-color: $pink-color;
@@ -76,6 +76,10 @@ $calistoga: "Calistoga", serif;
         font-weight: 400;
         font-size: 180%;
         text-align: center;
+    }
+
+    .bookRespDesign {
+    background-color: $pink-color;
     }
 
     .bookList {
@@ -121,7 +125,7 @@ $calistoga: "Calistoga", serif;
 
 
         .bookDisplay {
-            width: 220px;
+            width: 250px;
             margin: 10px;
             background-color: #f8f0e8;
             border-radius: 20px;
@@ -134,4 +138,54 @@ $calistoga: "Calistoga", serif;
 .loading, .error {
     text-align: center;
     font-family: $poppins;
+}
+
+//Skärmanpassningar för stora skärmar
+@media (min-width: 1100px) {
+
+    .startHeader {
+        width: 850px;
+    }
+
+    .bookRespDesign {
+        display: flex;
+        justify-content: center;
+    }
+
+        .startBook {
+         .bookList {
+            width: 1000px;
+    .bookDisplay {
+        width: 300px;
+    }
+    } 
+}
+}
+
+
+//Skärmanpassningar för små skärmar
+@media (max-width: 900px) {
+
+    .startHeader {
+        flex-direction: column;
+
+        p {
+            width: 80%;
+            text-align: center;
+        }
+    }
+
+    .startBook {
+         .bookList {
+        grid-template-columns: repeat(1, 3fr);
+        
+
+    .bookDisplay {
+        width: 300px;
+    }
+    }   
+
+
+    }
+
 }
