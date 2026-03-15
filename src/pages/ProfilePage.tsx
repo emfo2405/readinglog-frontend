@@ -9,9 +9,6 @@ import './ProfilePage.scss'
 
 function ProfilePage() {
   //States definieras för sidan
-const [toRead, setToRead] = useState<ReadingChoices []>([]);
-const [reading, setReading] = useState<ReadingChoices []>([]);
-const [read, setRead] = useState<ReadingChoices []>([]);
 const [toReadBook, setToReadBook] = useState<Book[]>([]);
 const [readBook, setReadBook] = useState<Book[]>([]);
 const [readingBook, setReadingBook] = useState<Book[]>([]);
@@ -52,12 +49,7 @@ useEffect(() => {
       Promise.all(findToRead.map((item) => getBookById(item.google_book_id))),
       Promise.all(findRead.map((item) => getBookById(item.google_book_id))),
       Promise.all(findReading.map((item) => getBookById(item.google_book_id)))
-    ]);
-
-//Status markerade med vill läsa, läst eller läser sätts till ToRead, Read eller Reading
-      setToRead(findToRead);
-      setRead(findRead);
-      setReading(findReading);    
+    ]);   
 
       //Böckerna sätts till de böcker med goole_books_id som hämtades in från lässtatus
     setToReadBook(toReadBook);
@@ -81,6 +73,7 @@ useEffect(() => {
             {error && <p className="error">{error}</p>}
 {/*Visar böcker som användaren läser just nu */}
       <h2>Just nu läser du</h2>
+      <div className="profileRespDesign">
           <div className="profileBooks">
     {readingBook.map((book) => (
       <>
@@ -88,19 +81,23 @@ useEffect(() => {
       </>
     ))}
     </div>
+    </div>
 
 {/*Visar böcker som användaren har läst och antal böcker */}
       <h2>Du har läst {readBook.length} böcker</h2>
+      <div className="profileRespDesign">
       <div className="readBooks">
       {readBook.map((book) => (
       <div className="oneReadBook">
       <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
       </div>
     ))}
+    </div>
     </div>          
 
 {/*Visar böcker som användaren vill läsa */}
       <h2>Här är böckerna du vill läsa</h2>
+            <div className="profileRespDesign">
       <div className="profileBooks">
     {toReadBook.map((book) => (
       <>
@@ -108,7 +105,7 @@ useEffect(() => {
       </>
     ))}
     </div>
-
+</div>
 
 
 

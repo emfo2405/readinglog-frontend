@@ -6,6 +6,7 @@ $grey-text: rgb(71, 69, 69);
 $poppins: "Poppins", sans-serif;
 $calistoga: "Calistoga", serif;
 
+
 .profileBooks {
     background-color: $pink-color;
     display: grid;
@@ -13,13 +14,14 @@ $calistoga: "Calistoga", serif;
             justify-items: center;
 
     .bookDisplay {
-        width: 200px;
+        width: 180px;
         margin: 0 auto;
         text-align: center;
         background-color: $main-color;
-        margin: 30px;
+        margin: 20px;
         border-radius: 20px;
         padding-top: 20px;
+        padding: 20px;
 
 
         img {
@@ -81,6 +83,7 @@ $calistoga: "Calistoga", serif;
         display: block;
         margin: 0 auto;
         border: 2px solid $pink-color;
+        border-radius: 20px;
     }
 
     h2 {
@@ -127,4 +130,70 @@ $calistoga: "Calistoga", serif;
     text-align: center;
     font-family: $poppins;
     font-weight: 400;
+}
+
+@media (max-width: 800px) {
+    .profileBooks {
+        grid-template-columns: repeat(1,1fr);
+
+        .bookDisplay {
+            width: 200px;
+            
+        }
+    }
+
+    .readBooks {
+        grid-template-columns: repeat(1,1fr);
+
+        .oneReadBook {
+            width: 300px;
+            margin-bottom: 50px;
+        }
+
+        .bookDisplay {
+            width: 300px;
+            
+        }
+    }
+}
+
+@media (min-width: 1000px) {
+       .profileBooks {
+
+        .bookDisplay {
+            width: 220px;
+
+            
+        }
+    }
+
+    .readBooks {
+
+        .oneReadBook {
+            width: 250px;
+            margin-bottom: 50px;
+
+        }
+
+        .bookDisplay {
+            width: 200px;
+            display: block;
+            margin: 0 auto;
+        }
+    }
+} 
+
+@media (min-width: 1300px) {
+
+    .profileRespDesign {
+        width: 1300px;
+        margin: 0 auto;
+    }
+
+    .profileBooks {
+        border-radius: 20px;
+    }
+
+    
+
 }
