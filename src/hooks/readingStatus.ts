@@ -8,7 +8,7 @@ export const useReadingStatus = (id: string | undefined, user: any, pageCount?: 
         const [statusExists, setStatusExists] = useState<any | null>(null);
         const [newStatus, setNewStatus] = useState({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
         const [inputError, setInputError] = useState<ErrorData>({});
-        const [loading, setLoading] = useState<boolean>(false);
+        const [statusLoading, setStatusLoading] = useState<boolean>(false);
         const [confirmation, setConfirmation] = useState<boolean>(false);
 
 //Validera input för en lässtatus
@@ -96,19 +96,19 @@ useEffect(() => {
 
         
         try {
-            setLoading(true);
+            setStatusLoading(true);
             //Om en status finns för boken och användaren ska den uppdateras med id från den existerande statusen och data från newReadingChoice
             if(statusExists) {
                 await updateReadingStatus(statusExists.id, newReadingChoice);
-            setLoading(false);
+            setStatusLoading(false);
             setConfirmation(true);
             //Om en status inte finns ska en ny skapas med newReadingChoice och data som sätts till newStatus i formuläret 
             } else {
-            setLoading(true);
+            setStatusLoading(true);
             const newStatus = await postChoices(newReadingChoice);
             //Den skapade statusen sätts till statusExists
             setStatusExists(newStatus);   
-            setLoading(false);
+            setStatusLoading(false);
             setConfirmation(true);
             }
 
@@ -121,7 +121,6 @@ useEffect(() => {
     //Hantera ett klick på radera-knappen för lässtatus
     const handleStatusDelete = async() => {
       try {
-          setLoading(true);
           //Funktionen deleteReadingStatus körs på den status som har satts till statusExists
           await deleteReadingStatus(statusExists.id);
           //Den tas bort från statusExists
@@ -137,5 +136,5 @@ useEffect(() => {
     };
 
     //Funktioner och states som returneras
-return {statusExists, newStatus, setNewStatus, inputError, loading, handleStatusSubmit, handleStatusDelete, confirmation};
+return {statusExists, newStatus, setNewStatus, inputError, statusLoading, handleStatusSubmit, handleStatusDelete, confirmation};
 }

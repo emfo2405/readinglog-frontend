@@ -24,7 +24,7 @@ function OneBookPage() {
   const [loading, setLoading] = useState<boolean>(false);
 
   //Importera logik från hooks 
-  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete, confirmation} = useReadingStatus(id, user, book?.volumeInfo.pageCount);
+  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete, confirmation, statusLoading} = useReadingStatus(id, user, book?.volumeInfo.pageCount);
   const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError, reviewConfirmation, reviewLoading} = useReviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
@@ -73,7 +73,7 @@ const loadBooks = async (id:string) => {
 {/* Om en användare är inloggad visas ett formulär för lässtatus och funktioner och hooks skickas med in i komponenten som läses in från readingStatus.ts*/}
     {user && (
         <div className="readingStatusDiv">
-          
+            {statusLoading && <p className="loading">Laddar in status...</p>}
             {user && statusExists && <h2>Uppdatera lässtatus</h2>}
             {user && !statusExists && <h2>Lägg till en lässtatus</h2>}
             <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} loading={false} confirmation={confirmation} />
