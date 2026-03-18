@@ -31,11 +31,13 @@ export const postChoices = async (newReadingChoice: newReadingChoice) => {
 
 //Funktion för att hämta in lässtatus från readinglog api
 export const getReadingStatus = async (): Promise<ReadingChoices[]> => {
+const token = localStorage.getItem("token");
 
     const resp = await fetch(`https://readinglog-65ok.onrender.com/api/readingstatus/`,
          {
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
         },
          } 
     )
