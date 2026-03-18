@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext"
 import { getReadingStatus } from "../apiReq/ReadingLogApi";
-import type { ReadingChoices, Book } from "../types/book.types";
+import type { Book } from "../types/book.types";
 import BookComponent from "../components/BookComponent";
 import { getBookById } from "../apiReq/GoogleBooks";
 

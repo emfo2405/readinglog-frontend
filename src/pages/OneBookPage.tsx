@@ -24,7 +24,7 @@ function OneBookPage() {
   const [loading, setLoading] = useState<boolean>(false);
 
   //Importera logik från hooks 
-  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete, confirmation, statusLoading} = useReadingStatus(id, user, book?.volumeInfo.pageCount);
+  const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete, confirmation} = useReadingStatus(id, user, book?.volumeInfo.pageCount);
   const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError, reviewConfirmation, reviewLoading} = useReviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
