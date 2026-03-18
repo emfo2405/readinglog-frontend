@@ -62,20 +62,20 @@ const Header = () => {
             
         <ul id="menuListMobile">
 
-            <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/">Startsida</NavLink></li>
-            <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/books">Böcker</NavLink></li>
-            <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/profile">Profil</NavLink></li>
+            <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/" onClick={toggleMenu}>Startsida</NavLink></li>
+            <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/books" onClick={toggleMenu}>Böcker</NavLink></li>
+            <li><NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/profile" onClick={toggleMenu}>Profil</NavLink></li>
             <div>
             {/*Om en användare inte är inloggad ska registrera meny-val finnas */}
             <li>
               {
-              !user ? <NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/register">Registrera</NavLink> : ""
+              !user ? <NavLink className={({ isActive }) => isActive ? "navLink active" : "navLink"} to="/register" onClick={toggleMenu}>Registrera</NavLink> : ""
               } 
               </li>
               {/*Om en användare inte är inloggad ska den kunna välja att logga in annars logga ut */}
             <li >
               {
-                !user ? <NavLink className={({ isActive }) => isActive ? "navLink active login" : "navLink login"} to="/login">Logga in</NavLink> : <button className="logout" onClick={logout}>Logga ut</button>
+                !user ? <NavLink className={({ isActive }) => isActive ? "navLink active login" : "navLink login"} to="/login" onClick={toggleMenu}>Logga in</NavLink> : <button className="logout" onClick={logout}>Logga ut</button>
               }
               </li>
             </div> 
