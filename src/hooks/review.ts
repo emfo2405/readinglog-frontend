@@ -13,7 +13,7 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
   const [average, setAverage] = useState<number | string>("-");
 
   //Skapar states för laddning, konfirmation och felmeddelanden
-  const [loading, setLoading] = useState<boolean>(false);
+  const [reviewLoading, setReviewLoading] = useState<boolean>(false);
   const [reviewConfirmation, setReviewConfirmation] = useState<boolean>(false);
   const [inputReviewError, setInputReviewError] = useState<ReviewErrorData>({});
 
@@ -49,7 +49,7 @@ useEffect(() => {
         //Om det inte finns något bok-id avslutas funktionen här
         if(!id) 
             return;
-
+    setReviewLoading(true);
         //Recensioner läses in med funktionen getReview
     try {
     const getThisReview = await getReview();
@@ -57,7 +57,7 @@ useEffect(() => {
     const findReviews = getThisReview.filter(
         (review) => review.google_book_id === id
     )
-
+    setReviewLoading(false);
     //Om recensioner hittas för boken sätts reviews till recensioner som hittades med filtreringen i findReviews
     if(findReviews) {
         setReviews(findReviews);
@@ -120,7 +120,7 @@ const validationErrors = validateInput(newReviewData);
         }
 
 try {
-setLoading(true)
+setReviewLoading(true)
 
 //Om en recension är sparad som reviewExists ska en användare kunna uppdatera sitt inlägg
 if(reviewExists) {
@@ -159,7 +159,7 @@ setInputReviewError({});
 }
 setReviewConfirmation(true);
 
-setLoading(false);
+setReviewLoading(false);
 //Om något går fel visas ett felmeddelande
 }catch(error) {
 console.error(error)
@@ -190,6 +190,6 @@ console.error(error)
   };
 
   //States och funktioner skickas returneras
-return {reviewExists, newReview, setNewReview, loading, inputReviewError, handleReviewDelete, handleReviewSubmit, reviews, average, reviewConfirmation}
+return {reviewExists, newReview, setNewReview, reviewLoading, inputReviewError, handleReviewDelete, handleReviewSubmit, reviews, average, reviewConfirmation}
 
 }

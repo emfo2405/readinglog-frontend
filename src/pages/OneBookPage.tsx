@@ -25,7 +25,7 @@ function OneBookPage() {
 
   //Importera logik från hooks 
   const {statusExists, newStatus, setNewStatus, inputError, handleStatusSubmit, handleStatusDelete, confirmation} = useReadingStatus(id, user, book?.volumeInfo.pageCount);
-  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError, reviewConfirmation} = useReviewHooks(id, user);
+  const {reviews, reviewExists, newReview, setNewReview, handleReviewSubmit, handleReviewDelete, average, inputReviewError, reviewConfirmation, reviewLoading} = useReviewHooks(id, user);
 
 //Funktion för att ladda in boken från google books api
 const loadBooks = async (id:string) => {
@@ -96,7 +96,7 @@ const loadBooks = async (id:string) => {
       <h2>Alla recensioner</h2>
       {/*Medelbetyg visas om det finns några lämnade recensioner från användare */}
       {reviews && <h3 className="averageRating">Medelbetyg från våra användare: {average} <span className="material-symbols-outlined">star</span></h3>}
-      
+      {reviewLoading && (<p className="loading">Recensioner läses in...</p>)}
         {reviews.map((review) => (
             <>
             <div className="oneReview">
