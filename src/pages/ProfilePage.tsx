@@ -76,9 +76,9 @@ useEffect(() => {
       <div className="profileRespDesign">
           <div className="profileBooks">
     {readingBook.map((book) => (
-      <>
-      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
-      </>
+      <div key={book.id}>
+      <BookComponent  id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
+      </div>
     ))}
     </div>
     </div>
@@ -88,8 +88,8 @@ useEffect(() => {
       <div className="profileRespDesign">
       <div className="readBooks">
       {readBook.map((book) => (
-      <div className="oneReadBook">
-      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
+      <div className="oneReadBook" key={book.id} >
+      <BookComponent id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
       </div>
     ))}
     </div>
@@ -100,9 +100,9 @@ useEffect(() => {
             <div className="profileRespDesign">
       <div className="profileBooks">
     {toReadBook.map((book) => (
-      <>
-      <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
-      </>
+      <div key={book.id} >
+      <BookComponent id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} showButton = {true} />      
+      </div>
     ))}
     </div>
 </div>

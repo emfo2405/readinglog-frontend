@@ -65,15 +65,15 @@ const loadBooks = async (id:string) => {
     {error && <p className="error">{error}</p>}
     <div className="oneBookDiv">
     {/*Bok läses in som BookComponent med inskickade argument från den inlästa boken */}
-    {book && (<>
-        <BookComponent key={book.id} id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} pageCount={book.volumeInfo.pageCount} printType={book.volumeInfo.printType} category={book.volumeInfo.mainCategory} rating={book.volumeInfo.averageRating} showButton = {false}/>
-        </>
+    {book && (
+        <div key={book.id} >
+        <BookComponent id={book.id} title={book.volumeInfo.title} authors={book.volumeInfo.authors} image={book.volumeInfo.imageLinks?.thumbnail} pageCount={book.volumeInfo.pageCount} printType={book.volumeInfo.printType} category={book.volumeInfo.mainCategory} rating={book.volumeInfo.averageRating} showButton = {false}/>
+        </div>
     )}
 
 {/* Om en användare är inloggad visas ett formulär för lässtatus och funktioner och hooks skickas med in i komponenten som läses in från readingStatus.ts*/}
     {user && (
         <div className="readingStatusDiv">
-            {statusLoading && <p className="loading">Laddar in status...</p>}
             {user && statusExists && <h2>Uppdatera lässtatus</h2>}
             {user && !statusExists && <h2>Lägg till en lässtatus</h2>}
             <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} loading={false} confirmation={confirmation} />
@@ -98,16 +98,14 @@ const loadBooks = async (id:string) => {
       {reviews && <h3 className="averageRating">Medelbetyg från våra användare: {average} <span className="material-symbols-outlined">star</span></h3>}
       {reviewLoading && (<p className="loading">Recensioner läses in...</p>)}
         {reviews.map((review) => (
-            <>
-            <div className="oneReview">
-            <ReviewComponent key={review.id} id={review.id} review={review.review} content={review.content} createdAt={review.created_at} username={review.user.username} />
+            <div className="oneReview" key={review.id}>
+            <ReviewComponent  id={review.id} review={review.review} content={review.content} createdAt={review.created_at} username={review.user.username} />
             {/*Om reviews finns och den inloggade användaren är den som lämnade en specifik review, kan den radera sin egen review */}
                         {reviewExists && review.user.id == Number(user?.id) &&(
           <button type="button" onClick={handleReviewDelete}>Ta bort</button> 
           
         )} 
         </div> 
-            </>
         ))}
         
     </div>
