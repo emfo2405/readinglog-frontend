@@ -40,6 +40,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
             //Värden på credentials sätts till default-värden
             setUser({id: "", email: "", username: credentials.username});
 
+            //Kör funktionen check-token för att hämta in användarens uppgifter
+            checkToken();
+
         }catch(error) {
             throw error;
         }
