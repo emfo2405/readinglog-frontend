@@ -31,13 +31,11 @@ export const postChoices = async (newReadingChoice: newReadingChoice) => {
 
 //Funktion för att hämta in lässtatus från readinglog api
 export const getReadingStatus = async (): Promise<ReadingChoices[]> => {
-    const token = localStorage.getItem("token");
 
     const resp = await fetch(`https://readinglog-65ok.onrender.com/api/readingstatus/`,
          {
         headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + token
+            "Content-Type": "application/json"
         },
          } 
     )
@@ -126,13 +124,10 @@ export const postReview = async (newReviewData: newReviewData) => {
 
 //Funktion för att hämta in recension från readinglog api
 export const getReview = async (): Promise<ReviewData[]> => {
-    const token = localStorage.getItem("token");
-
     const resp = await fetch(`https://readinglog-65ok.onrender.com/api/review/`,
          {
         headers: {
             "Content-Type": "application/json",
-            "Authorization": "Bearer " + token
         },
          } 
     )
