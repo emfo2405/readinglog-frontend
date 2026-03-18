@@ -28,7 +28,7 @@ export const useReviewHooks = (id: string | undefined, user: any) => {
         ratings.forEach(rating => {
             sum += rating
         });
-        return sum/ratings.length;
+        return parseFloat((sum/ratings.length).toFixed(1));
     }  
 
 //Validera input i reviewForm
