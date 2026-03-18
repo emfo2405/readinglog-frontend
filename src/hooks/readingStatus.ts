@@ -128,7 +128,8 @@ useEffect(() => {
           setStatusExists(null);
           //newStatus sätts till default-värden
           setNewStatus({status: "TOREAD", pages_read: 0, started_at: new Date(), finished_at: new Date()});
-  
+            //Sätt konfirmation till false
+            setConfirmation(false);
           //Om något går fel ska felmeddelande visas
       }catch(error) {
           console.error("Lässtatusen kunde inte tas bort")

@@ -76,7 +76,7 @@ const loadBooks = async (id:string) => {
           
             {user && statusExists && <h2>Uppdatera lässtatus</h2>}
             {user && !statusExists && <h2>Lägg till en lässtatus</h2>}
-            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} loading={loading} confirmation={confirmation} />
+            <StatusForm newStatus={newStatus} setNewStatus={setNewStatus} handleStatusSubmit={handleStatusSubmit} handleStatusDelete={handleStatusDelete} statusExists={statusExists} inputError={inputError} loading={false} confirmation={confirmation} />
         </div>
     )}
 </div>    
