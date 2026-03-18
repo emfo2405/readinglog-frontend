@@ -14,7 +14,7 @@ const [readBook, setReadBook] = useState<Book[]>([]);
 const [readingBook, setReadingBook] = useState<Book[]>([]);
 
   const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error] = useState<string | null>(null);
 
   //Inloggad user hämtas in från useAuth
   const {user} = useAuth();
