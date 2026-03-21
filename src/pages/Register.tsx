@@ -1,13 +1,15 @@
 import { registerUser } from "../apiReq/ReadingLogApi"
 import { useState } from "react"
 import type { setUser, errorUser } from "../types/auth.types"
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const RegisterPage = () => {
 //Skapar states för sidan
 const [userInfo, setUserInfo] = useState<setUser>({username:"", email: "", password:"", password2:""});
 const [userError, setUserError] = useState<errorUser>({});
 const [loading, setLoading] = useState<boolean>(false);
+
+const navigate = useNavigate();
 
 //Funktion för att validera input i formulär
 const validateUserInput = ((data:setUser) => {
@@ -52,7 +54,7 @@ const submitForm = async(event:any) => {
         setUserInfo({username:"", email: "", password:"", password2:""});
         setLoading(false);
         //Om backend skickar med felmeddelanden sätts de till userError
-        return <Navigate to="/login" replace/>
+        navigate("/login");
     } catch(error:any) {
         setUserError({
             username: error.username?.[0],
