@@ -53,8 +53,9 @@ const submitForm = async(event:any) => {
        //userInfo sätts till default-värden
         setUserInfo({username:"", email: "", password:"", password2:""});
         setLoading(false);
-        //Om backend skickar med felmeddelanden sätts de till userError
+        //Navigera till inloggningssida vid en korrekt registrering
         navigate("/login");
+        //Om backend skickar med felmeddelanden sätts de till userError
     } catch(error:any) {
         setUserError({
             username: error.username?.[0],
