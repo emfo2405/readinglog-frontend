@@ -1,6 +1,7 @@
 import { registerUser } from "../apiReq/ReadingLogApi"
 import { useState } from "react"
 import type { setUser, errorUser } from "../types/auth.types"
+import { Navigate } from "react-router-dom";
 
 const RegisterPage = () => {
 //Skapar states för sidan
@@ -51,6 +52,7 @@ const submitForm = async(event:any) => {
         setUserInfo({username:"", email: "", password:"", password2:""});
         setLoading(false);
         //Om backend skickar med felmeddelanden sätts de till userError
+        return <Navigate to="/login" replace/>
     } catch(error:any) {
         setUserError({
             username: error.username?.[0],
